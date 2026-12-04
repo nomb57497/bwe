@@ -2,7 +2,13 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="BWE" />
+<meta name="theme-color" content="#0E1116" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>BTC Wallets Evolution</title>
 <style>
 /* ── Webfonts (auto-hébergées) ──────────────────────────────────────────
@@ -1132,6 +1138,106 @@ body {
 .btc-grip::before { content: ''; position: absolute; left: 14px; right: 14px; top: 4px; height: 4px; border-radius: 2px; background: var(--hairline-strong); }
 .btc-grip:hover::before { background: var(--text-muted); }
 @media (max-width: 480px) { .ver-badge { margin-left: -4px; } }
+/* ── v3.2 : iPhone ───────────────────────────────────────────────────── */
+html { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 640px) {
+  .wrap { padding-top: calc(var(--space-1) + env(safe-area-inset-top));
+          padding-left: calc(var(--space-4) + env(safe-area-inset-left));
+          padding-right: calc(var(--space-4) + env(safe-area-inset-right)); }
+  .app.has-tabbar .wrap { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+}
+/* Barre d'onglets façon iOS */
+.m-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--surface-card) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+  border-top: 1px solid var(--hairline); }
+.m-tab { appearance: none; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-height: 50px; padding: 2px 0; color: var(--text-muted); font: var(--weight-medium) 11px/1.2 var(--font-sans); cursor: pointer; }
+.m-tab.on { color: var(--text-primary); }
+.m-tab.on .m-tab-ico { transform: translateY(-1px); }
+.m-tab-ico { position: relative; display: inline-flex; transition: transform var(--motion-fast) var(--ease); }
+.m-tab-badge { position: absolute; top: -4px; right: -10px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+  background: var(--loss); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+
+.m-simple { display: flex; flex-direction: column; gap: var(--space-3); animation: mIn var(--motion-base) var(--ease-out); }
+@keyframes mIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Progression de niveau (carte Aperçu) */
+.m-lvl { appearance: none; width: 100%; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3);
+  padding: var(--space-3); margin-top: 2px; border: 1px solid var(--hairline); border-radius: var(--radius-md);
+  background: var(--surface-canvas); color: var(--text-primary); font-family: var(--font-sans); text-align: left; cursor: pointer; }
+.m-lvl-emo { font-size: 30px; line-height: 1; text-align: center; }
+.m-lvl-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.m-lvl-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.m-lvl-n { font-weight: var(--weight-semibold); font-size: var(--text-md); }
+.m-lvl-bar { height: 8px; border-radius: var(--radius-full); background: var(--surface-active); overflow: hidden; }
+.m-lvl-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--tier); animation: pgGlow 1.6s ease-in-out infinite; }
+.m-lvl-chev { color: var(--text-muted); font-size: 22px; }
+
+/* Série (fil horizontal) */
+.m-streak-head { appearance: none; border: none; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center;
+  color: var(--text-primary); font-family: var(--font-sans); cursor: pointer; }
+.m-streak-n { font-weight: var(--weight-bold); font-size: var(--text-md); }
+.m-chain { display: flex; align-items: center; overflow-x: auto; padding: 8px 6px; scrollbar-width: none; }
+.m-chain::-webkit-scrollbar { display: none; }
+.m-link { position: relative; flex: 0 0 26px; height: 20px; }
+.m-link::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); border-radius: 2px; background: var(--gain); }
+.m-link i { position: absolute; right: -4px; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translateY(-50%); background: var(--gain);
+  box-shadow: 0 0 0 2px var(--surface-card); z-index: 1; }
+.m-link.loss { margin: 0 7px; }
+.m-link.loss::before, .m-link.loss i { background: var(--loss); }
+@keyframes mDot { 0%, 100% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-50%) scale(1.6); } }
+.m-link.last i { animation: mDot 1.1s ease-in-out infinite; }
+.m-link.last::before { animation: pgBlink 1.1s ease-in-out infinite; }
+
+/* Onglet Pyramide : échelle */
+.m-ladder-page { display: flex; flex-direction: column; gap: var(--space-3); }
+.m-lsum { flex-direction: row !important; align-items: center; gap: var(--space-4) !important; }
+.m-lsum-emo { font-size: 46px; line-height: 1; }
+.m-lsum-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.m-lsum-n { font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+.m-ladder { display: flex; flex-direction: column; gap: var(--space-3); }
+.m-tier { background: var(--surface-card); border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-3) var(--space-1); }
+.m-tier.on { border-color: color-mix(in srgb, var(--tier) 45%, var(--hairline)); }
+.m-tier-head { display: flex; align-items: baseline; gap: var(--space-2); padding-bottom: var(--space-2); flex-wrap: wrap; }
+.m-tier-medal { font-size: 18px; filter: grayscale(1); opacity: .5; }
+.m-tier.on .m-tier-medal { filter: none; opacity: 1; }
+.m-tier-name { font-weight: var(--weight-semibold); }
+.m-tier-head .muted { margin-left: auto; }
+.m-step { display: grid; grid-template-columns: 38px 30px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); min-height: 54px; }
+.m-rail { align-self: stretch; position: relative; display: flex; align-items: center; justify-content: center; }
+.m-rail::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; transform: translateX(-50%); background: var(--surface-active); }
+.m-step:first-of-type .m-rail::before { top: 50%; }
+.m-step:last-child .m-rail::before { bottom: 50%; }
+.m-step.hit .m-rail::before { background: var(--tier); }
+.m-node { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font: var(--weight-semibold) 12px/1 var(--font-sans); font-variant-numeric: tabular-nums;
+  background: var(--surface-elevated); border: 2px solid var(--hairline-strong); color: var(--text-muted); }
+.m-step.hit .m-node { background: var(--tier); border-color: var(--tier); color: #14171C; }
+.m-step.next .m-node { border-color: var(--tier); border-style: dashed; color: var(--text-primary); }
+@keyframes mNode { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tier) 60%, transparent); transform: scale(1); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--tier) 0%, transparent), 0 0 18px 2px var(--tier); transform: scale(1.12); } }
+.m-step.cur .m-node { width: 34px; height: 34px; font-size: 14px; animation: mNode 1.6s ease-in-out infinite; }
+.m-step-emo { font-size: 22px; text-align: center; filter: grayscale(1); opacity: .35; }
+.m-step.hit .m-step-emo, .m-step.next .m-step-emo { filter: none; opacity: 1; }
+.m-step-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.m-step-val { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--text-muted); }
+.m-step.hit .m-step-val, .m-step.next .m-step-val { color: var(--text-primary); }
+.m-here { align-self: flex-start; font-size: 11px; font-weight: var(--weight-bold); padding: 1px 8px; border-radius: var(--radius-full);
+  color: #14171C; background: var(--tier); }
+.m-step-prog { height: 6px; border-radius: var(--radius-full); background: var(--surface-active); overflow: hidden; max-width: 160px; }
+.m-step-prog > span { display: block; height: 100%; background: var(--tier); }
+.m-step-st { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--tier); min-width: 36px; text-align: right; }
+.m-step:not(.hit):not(.next) .m-step-st { opacity: .45; }
+
+/* Invitation à l'installation (Safari iPhone) */
+.m-install { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-2) 0; padding: var(--space-3);
+  border: 1px solid var(--hairline); border-radius: var(--radius-md); background: var(--surface-card); font-size: var(--text-sm); }
+.m-install-ico { font-size: 18px; }
+.m-install-x { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 22px; margin-left: auto; cursor: pointer; min-width: 32px; min-height: 32px; }
+@media (prefers-reduced-motion: reduce) { .m-step.cur .m-node, .m-link.last i, .m-link.last::before, .m-lvl-bar > span, .m-simple { animation: none; } }
+.app.has-tabbar .simple-back { display: none; }
 
 </style>
 <script>/**
@@ -5961,8 +6067,12 @@ function BtcStrip({
     onDoubleClick: () => setHeight(phone ? 110 : 140)
   })));
 }
-const APP_VERSION = '3.1';
+const APP_VERSION = '3.2';
 const CHANGELOG = [{
+  v: '3.2',
+  date: '05/12/2026',
+  items: ['iPhone : barre d’onglets en bas façon appli (Aperçu · Pyramide · Positions · Wallets · Complet), un écran par onglet.', 'Onglet Pyramide : échelle des 24 niveaux avec leurs seuils en clair, du 1er au sommet, nœud du niveau actuel qui scintille (« Tu es ici »), progression vers le suivant, écran centré automatiquement sur ton niveau ; réglage du fil des moves au même endroit.', 'Aperçu : carte de progression de niveau et « Série » (le fil des moves à l’horizontale, du plus ancien au plus récent, avec 🔥 le nombre de gains d’affilée).', 'Mode appli : prise en charge de l’encoche et de la barre d’accueil, ajout à l’écran d’accueil avec icône et plein écran, invitation à l’installation dans Safari.']
+}, {
   v: '3.1',
   date: '04/12/2026',
   items: ['Copie indépendante de l’appli d’origine : clés de sauvegarde renommées (bwe3.*, captures dans « bwe3-images »), pour publier cette version dans un second dépôt GitHub sans mélanger les données avec l’appli d’origine, même sur le même compte.', 'Au tout premier lancement, reprise unique des données de l’appli d’origine (comptes, journal, préférences, captures) ; ensuite les deux versions vivent séparément.']
@@ -14209,46 +14319,11 @@ function PyramidModal({
     size: "lg"
   }), React.createElement("span", {
     className: "muted"
-  }, pos.next ? 'Niveau ' + pos.reached + ' · prochain palier ' + pyrFull(pos.next.at) + ' (' + Math.round(pos.progress * 100) + ' % du doublement)' : 'Niveau ' + PYR_N + ' · sommet atteint')), th && setUi && React.createElement("div", {
-    className: "pg-cfg"
-  }, React.createElement("span", {
-    className: "lbl"
-  }, "Fil des moves"), React.createElement("div", {
-    className: "grid2"
-  }, React.createElement(Field, {
-    label: "Compte suivi"
-  }, React.createElement("select", {
-    className: "jrn-select",
-    value: th.acc ? th.acc.id : '',
-    onChange: e => setUi({
-      threadAcc: e.target.value,
-      threadStart: null
-    })
-  }, accounts.map(a => React.createElement("option", {
-    key: a.id,
-    value: a.id
-  }, a.name)))), React.createElement(Field, {
-    label: "Premier move (point de d\xE9part)"
-  }, React.createElement("select", {
-    className: "jrn-select",
-    value: th.start ? th.start.key : '',
-    onChange: e => setUi({
-      threadStart: e.target.value || null
-    })
-  }, React.createElement("option", {
-    value: ""
-  }, "Depuis le premier move du compte"), th.all.map((m, i) => ({
-    m,
-    i
-  })).reverse().map(({
-    m,
-    i
-  }) => React.createElement("option", {
-    key: m.key,
-    value: m.key
-  }, '#' + (i + 1) + ' · ' + moveLabel(m)))))), React.createElement("span", {
-    className: "muted"
-  }, th.all.length === 0 ? 'Aucun move clôturé sur ce compte.' : th.moves.length + ' move(s) suivis · ' + th.wins + ' gagnant(s) · ' + (th.moves.length - th.wins) + ' perdant(s) · série en cours : ' + th.streak)), PYRAMID.map((t, ti) => React.createElement("div", {
+  }, pos.next ? 'Niveau ' + pos.reached + ' · prochain palier ' + pyrFull(pos.next.at) + ' (' + Math.round(pos.progress * 100) + ' % du doublement)' : 'Niveau ' + PYR_N + ' · sommet atteint')), th && setUi && React.createElement(ThreadCfg, {
+    accounts: accounts,
+    th: th,
+    setUi: setUi
+  }), PYRAMID.map((t, ti) => React.createElement("div", {
     key: ti,
     className: "pg-block",
     style: {
@@ -14392,6 +14467,351 @@ const IGrow = () => React.createElement("svg", {
   strokeLinecap: "round",
   strokeLinejoin: "round"
 }));
+function ThreadCfg({
+  accounts,
+  th,
+  setUi
+}) {
+  return React.createElement("div", {
+    className: "pg-cfg"
+  }, React.createElement("span", {
+    className: "lbl"
+  }, "Fil des moves"), React.createElement("div", {
+    className: "grid2"
+  }, React.createElement(Field, {
+    label: "Compte suivi"
+  }, React.createElement("select", {
+    className: "jrn-select",
+    value: th.acc ? th.acc.id : '',
+    onChange: e => setUi({
+      threadAcc: e.target.value,
+      threadStart: null
+    })
+  }, accounts.map(a => React.createElement("option", {
+    key: a.id,
+    value: a.id
+  }, a.name)))), React.createElement(Field, {
+    label: "Premier move (point de d\xE9part)"
+  }, React.createElement("select", {
+    className: "jrn-select",
+    value: th.start ? th.start.key : '',
+    onChange: e => setUi({
+      threadStart: e.target.value || null
+    })
+  }, React.createElement("option", {
+    value: ""
+  }, "Depuis le premier move du compte"), th.all.map((m, i) => ({
+    m,
+    i
+  })).reverse().map(({
+    m,
+    i
+  }) => React.createElement("option", {
+    key: m.key,
+    value: m.key
+  }, '#' + (i + 1) + ' · ' + moveLabel(m)))))), React.createElement("span", {
+    className: "muted"
+  }, th.all.length === 0 ? 'Aucun move clôturé sur ce compte.' : th.moves.length + ' move(s) suivis · ' + th.wins + ' gagnant(s) · ' + (th.moves.length - th.wins) + ' perdant(s) · série en cours : ' + th.streak));
+}
+const curLevelEmoji = pos => pos.reached > 0 ? (PYR_LEVELS.slice(0, pos.reached).reverse().find(l => l.emoji) || {}).emoji || PYRAMID[PYR_LEVELS[pos.reached - 1].tier].medal : '🌱';
+const pctGap = (value, pos) => pos.next && value > 0 ? (pos.next.at / value - 1) * 100 : null;
+const fmtPct1 = x => x.toFixed(x < 10 ? 1 : 0).replace('.', ',');
+function LevelProgress({
+  value,
+  onOpen
+}) {
+  const pos = pyramidPos(value);
+  const tier = pos.next ? PYRAMID[pos.next.tier] : PYRAMID[PYRAMID.length - 1];
+  return React.createElement("button", {
+    type: "button",
+    className: "m-lvl",
+    onClick: onOpen,
+    style: {
+      '--tier': tier.color
+    }
+  }, React.createElement("span", {
+    className: "m-lvl-emo"
+  }, curLevelEmoji(pos)), React.createElement("span", {
+    className: "m-lvl-main"
+  }, React.createElement("span", {
+    className: "m-lvl-top"
+  }, React.createElement("span", {
+    className: "m-lvl-n"
+  }, "Niveau ", pos.reached), React.createElement("span", {
+    className: "muted"
+  }, pos.next ? 'prochain : ' + pyrFull(pos.next.at) : 'sommet atteint')), React.createElement("span", {
+    className: "m-lvl-bar"
+  }, React.createElement("span", {
+    style: {
+      width: pos.progress * 100 + '%'
+    }
+  }))), React.createElement("span", {
+    className: "m-lvl-chev"
+  }, "\u203A"));
+}
+function StreakCard({
+  th,
+  value,
+  onOpen
+}) {
+  const ref = useRef(null);
+  const moves = th.moves.slice(-60);
+  useEffect(() => {
+    if (ref.current) ref.current.scrollLeft = ref.current.scrollWidth;
+  }, [moves.length]);
+  return React.createElement("section", {
+    className: "simple-card m-streak"
+  }, React.createElement("button", {
+    type: "button",
+    className: "m-streak-head",
+    onClick: onOpen
+  }, React.createElement("span", {
+    className: "lbl"
+  }, "S\xE9rie", th.acc ? ' · ' + th.acc.name : ''), React.createElement("span", {
+    className: "m-streak-n"
+  }, th.streak > 0 ? '🔥 ' + th.streak : '—')), moves.length === 0 ? React.createElement("span", {
+    className: "muted"
+  }, "Aucun move cl\xF4tur\xE9 sur ce compte.") : React.createElement("div", {
+    className: "m-chain",
+    ref: ref
+  }, moves.map((m, i) => React.createElement("span", {
+    key: m.key || i,
+    className: 'm-link ' + (m.net >= 0 ? 'win' : 'loss') + (i === moves.length - 1 ? ' last' : ''),
+    title: moveLabel(m)
+  }, React.createElement("i", null)))), React.createElement(MoveMsg, {
+    value: value,
+    moves: th.moves
+  }));
+}
+function LevelLadder({
+  value,
+  hidden,
+  accounts,
+  th,
+  setUi
+}) {
+  const pos = pyramidPos(value);
+  const curRef = useRef(null);
+  useEffect(() => {
+    const el = curRef.current;
+    if (el) setTimeout(() => el.scrollIntoView({
+      block: 'center',
+      behavior: 'auto'
+    }), 60);
+  }, []);
+  const gap = pctGap(value, pos);
+  return React.createElement("div", {
+    className: "m-ladder-page"
+  }, React.createElement("section", {
+    className: "simple-card m-lsum"
+  }, React.createElement("span", {
+    className: "m-lsum-emo"
+  }, curLevelEmoji(pos)), React.createElement("div", {
+    className: "m-lsum-txt"
+  }, React.createElement("span", {
+    className: "m-lsum-n"
+  }, "Niveau ", pos.reached, " ", React.createElement("span", {
+    className: "muted"
+  }, "/ ", PYR_N)), hidden ? React.createElement("span", {
+    className: "masked"
+  }, "\u2022\u2022\u2022\u2022\u2022\u2022") : React.createElement(MoneyValue, {
+    value: value,
+    size: "md"
+  }), React.createElement("span", {
+    className: "muted"
+  }, pos.next ? 'Encore +' + (gap != null ? fmtPct1(gap) : '—') + ' % pour le niveau ' + pos.next.n + ' (' + pyrFull(pos.next.at) + ')' : 'Sommet de la pyramide atteint'))), React.createElement(ThreadCfg, {
+    accounts: accounts,
+    th: th,
+    setUi: setUi
+  }), React.createElement("div", {
+    className: "m-ladder"
+  }, PYRAMID.map((t, ti) => ti).reverse().map(ti => {
+    const t = PYRAMID[ti];
+    const lv = PYR_LEVELS.slice(ti * 6, ti * 6 + 6).reverse();
+    return React.createElement("section", {
+      key: ti,
+      className: 'm-tier' + (pos.reached > ti * 6 ? ' on' : ''),
+      style: {
+        '--tier': t.color
+      }
+    }, React.createElement("div", {
+      className: "m-tier-head"
+    }, React.createElement("span", {
+      className: "m-tier-medal"
+    }, t.medal), React.createElement("span", {
+      className: "m-tier-name"
+    }, t.name), React.createElement("span", {
+      className: "muted"
+    }, "x", t.lev, " \xB7 ", t.pct, " (", t.ratio, ")")), lv.map(l => {
+      const hit = pos.reached >= l.n,
+        cur = pos.reached === l.n,
+        nx = pos.next && pos.next.n === l.n;
+      return React.createElement("div", {
+        key: l.n,
+        ref: cur || pos.reached === 0 && l.n === 1 ? curRef : null,
+        className: 'm-step' + (hit ? ' hit' : '') + (cur ? ' cur' : '') + (nx ? ' next' : '')
+      }, React.createElement("span", {
+        className: "m-rail"
+      }, React.createElement("span", {
+        className: "m-node"
+      }, l.n)), React.createElement("span", {
+        className: "m-step-emo"
+      }, l.emoji || ''), React.createElement("span", {
+        className: "m-step-main"
+      }, React.createElement("span", {
+        className: "m-step-val num"
+      }, pyrFull(l.at)), cur && React.createElement("span", {
+        className: "m-here"
+      }, "Tu es ici"), nx && React.createElement("span", {
+        className: "m-step-prog"
+      }, React.createElement("span", {
+        style: {
+          width: pos.progress * 100 + '%'
+        }
+      }))), React.createElement("span", {
+        className: "m-step-st"
+      }, hit ? '✓' : nx ? Math.round(pos.progress * 100) + ' %' : '🔒'));
+    }));
+  })));
+}
+const ITabHome = () => React.createElement("svg", {
+  width: "22",
+  height: "22",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("path", {
+  d: "M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
+  stroke: "currentColor",
+  strokeWidth: "1.7",
+  strokeLinejoin: "round"
+}));
+const ITabPyr = () => React.createElement("svg", {
+  width: "22",
+  height: "22",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("path", {
+  d: "M12 3l9 17H3z",
+  stroke: "currentColor",
+  strokeWidth: "1.7",
+  strokeLinejoin: "round"
+}), React.createElement("path", {
+  d: "M7.2 12h9.6M5 16.5h14",
+  stroke: "currentColor",
+  strokeWidth: "1.5"
+}));
+const ITabPos = () => React.createElement("svg", {
+  width: "22",
+  height: "22",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("path", {
+  d: "M4 17l5-5 4 3 7-8",
+  stroke: "currentColor",
+  strokeWidth: "1.7",
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+}), React.createElement("path", {
+  d: "M15 7h5v5",
+  stroke: "currentColor",
+  strokeWidth: "1.7",
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+}));
+const ITabWal = () => React.createElement("svg", {
+  width: "22",
+  height: "22",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("rect", {
+  x: "3",
+  y: "6",
+  width: "18",
+  height: "13",
+  rx: "2.5",
+  stroke: "currentColor",
+  strokeWidth: "1.7"
+}), React.createElement("path", {
+  d: "M16 12.5h2M3 9.5h18",
+  stroke: "currentColor",
+  strokeWidth: "1.7",
+  strokeLinecap: "round"
+}));
+const ITabFull = () => React.createElement("svg", {
+  width: "22",
+  height: "22",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("rect", {
+  x: "3",
+  y: "4",
+  width: "7",
+  height: "7",
+  rx: "1.5",
+  stroke: "currentColor",
+  strokeWidth: "1.7"
+}), React.createElement("rect", {
+  x: "14",
+  y: "4",
+  width: "7",
+  height: "7",
+  rx: "1.5",
+  stroke: "currentColor",
+  strokeWidth: "1.7"
+}), React.createElement("rect", {
+  x: "3",
+  y: "14",
+  width: "7",
+  height: "7",
+  rx: "1.5",
+  stroke: "currentColor",
+  strokeWidth: "1.7"
+}), React.createElement("rect", {
+  x: "14",
+  y: "14",
+  width: "7",
+  height: "7",
+  rx: "1.5",
+  stroke: "currentColor",
+  strokeWidth: "1.7"
+}));
+const M_TABS = [['home', 'Aperçu', ITabHome], ['pyr', 'Pyramide', ITabPyr], ['pos', 'Positions', ITabPos], ['wal', 'Wallets', ITabWal], ['full', 'Complet', ITabFull]];
+function MobileTabBar({
+  tab,
+  onTab,
+  badges = {}
+}) {
+  return React.createElement("nav", {
+    className: "m-tabbar",
+    "aria-label": "Navigation"
+  }, M_TABS.map(([id, label, Ico]) => React.createElement("button", {
+    key: id,
+    type: "button",
+    className: 'm-tab' + (tab === id ? ' on' : ''),
+    "aria-current": tab === id ? 'page' : undefined,
+    onClick: () => onTab(id)
+  }, React.createElement("span", {
+    className: "m-tab-ico"
+  }, React.createElement(Ico, null), badges[id] ? React.createElement("span", {
+    className: "m-tab-badge"
+  }, badges[id]) : null), React.createElement("span", {
+    className: "m-tab-lab"
+  }, label))));
+}
+function IosInstallHint({
+  onClose
+}) {
+  return React.createElement("div", {
+    className: "m-install"
+  }, React.createElement("span", {
+    className: "m-install-ico"
+  }, "\u2B06\uFE0E"), React.createElement("span", null, "Pour l\u2019utiliser comme une appli : ", React.createElement("b", null, "Partager"), " puis ", React.createElement("b", null, "Sur l\u2019\xE9cran d\u2019accueil"), "."), React.createElement("button", {
+    type: "button",
+    className: "m-install-x",
+    "aria-label": "Fermer",
+    onClick: onClose
+  }, "\xD7"));
+}
 function SimpleChart({
   history,
   range,
@@ -14497,6 +14917,7 @@ function SimpleView({
   mids
 }) {
   const now = useNow(5000);
+  const phone = useMedia('(max-width: 640px)');
   const [pyrOpen, setPyrOpen] = useState(false);
   const fc = useMemo(() => computeForecast(accounts, price), [accounts, price]);
   const valTp = fc.hasOpen && fc.anyTp ? agg.equity - (agg.latent + agg.t0Latent) + fc.upPnl : null;
@@ -14543,17 +14964,8 @@ function SimpleView({
       chartMode: 'hidden'
     })
   }, React.createElement(IEyeOff, null)));
-  return React.createElement("div", {
-    className: "simple-outer"
-  }, React.createElement("div", {
-    className: "simple-wrap"
-  }, React.createElement(PyramidGauge, {
-    value: agg.equity,
-    moves: moves,
-    onOpen: () => setPyrOpen(true)
-  }), React.createElement("div", {
-    className: "simple"
-  }, React.createElement("section", {
+  const openPyr = () => setPyrOpen(true);
+  const hero = React.createElement("section", {
     className: "simple-card"
   }, React.createElement("div", {
     className: "simple-top"
@@ -14604,16 +15016,22 @@ function SimpleView({
     signed: true,
     colored: "pnl",
     showCurrency: false
-  }))), React.createElement(PyramidLine, {
+  }))), phone ? React.createElement(LevelProgress, {
     value: agg.equity,
-    onOpen: () => setPyrOpen(true)
+    onOpen: () => setUi({
+      mTab: 'pyr'
+    })
+  }) : React.createElement(React.Fragment, null, React.createElement(PyramidLine, {
+    value: agg.equity,
+    onOpen: openPyr
   }), React.createElement(ThreadLine, {
     th: th,
-    onOpen: () => setPyrOpen(true)
+    onOpen: openPyr
   }), React.createElement(MoveMsg, {
     value: agg.equity,
     moves: moves
-  })), React.createElement("section", {
+  })));
+  const chartCard = React.createElement("section", {
     className: "simple-card"
   }, chartMode === 'hidden' ? React.createElement("div", {
     className: "simple-chart-hidden"
@@ -14633,7 +15051,8 @@ function SimpleView({
     small: chartMode === 'small',
     blur: blur,
     tools: tools
-  })), React.createElement("section", {
+  }));
+  const posCard = React.createElement("section", {
     className: "simple-card"
   }, React.createElement("div", {
     className: "simple-head"
@@ -14651,7 +15070,8 @@ function SimpleView({
   }, rows.map(r => React.createElement(SimplePosRow, {
     key: r.key,
     r: r
-  })))), React.createElement("section", {
+  }))));
+  const walCard = React.createElement("section", {
     className: "simple-card"
   }, React.createElement("div", {
     className: "simple-head"
@@ -14664,17 +15084,48 @@ function SimpleView({
     price: price,
     mids: mids,
     hideTotal: hideTotal
-  })))), React.createElement("button", {
-    className: "simple-switch",
-    onClick: onFull
-  }, "Vue compl\xE8te \u203A"), pyrOpen && React.createElement(PyramidModal, {
+  }));
+  const modal = pyrOpen && React.createElement(PyramidModal, {
     value: agg.equity,
     hidden: hideTotal,
     accounts: accounts,
     th: th,
     setUi: setUi,
     onClose: () => setPyrOpen(false)
-  }));
+  });
+  if (phone) {
+    const tab = ['home', 'pyr', 'pos', 'wal'].includes(ui.mTab) ? ui.mTab : 'home';
+    return React.createElement("div", {
+      className: "m-simple",
+      key: tab
+    }, tab === 'home' && React.createElement(React.Fragment, null, hero, React.createElement(StreakCard, {
+      th: th,
+      value: agg.equity,
+      onOpen: () => setUi({
+        mTab: 'pyr'
+      })
+    }), chartCard), tab === 'pyr' && React.createElement(LevelLadder, {
+      value: agg.equity,
+      hidden: hideTotal,
+      accounts: accounts,
+      th: th,
+      setUi: setUi
+    }), tab === 'pos' && posCard, tab === 'wal' && walCard, modal);
+  }
+  return React.createElement("div", {
+    className: "simple-outer"
+  }, React.createElement("div", {
+    className: "simple-wrap"
+  }, React.createElement(PyramidGauge, {
+    value: agg.equity,
+    moves: moves,
+    onOpen: openPyr
+  }), React.createElement("div", {
+    className: "simple"
+  }, hero, chartCard, posCard, walCard)), React.createElement("button", {
+    className: "simple-switch",
+    onClick: onFull
+  }, "Vue compl\xE8te \u203A"), modal);
 }
 function App() {
   const [state, update, replace, resync] = useStore();
@@ -14682,6 +15133,7 @@ function App() {
   const [ui, setUi] = useUiPrefs();
   const isPhone = useMedia('(max-width: 640px)');
   const [forceFull, setForceFull] = useState(false);
+  const iosHint = isPhone && !ui.iosHintDone && /iPhone|iPod/.test(navigator.userAgent) && !window.navigator.standalone && /^https?:/.test(location.protocol);
   const simpleWanted = ui.simple != null ? !!ui.simple : isPhone;
   const simple = simpleWanted && !forceFull;
   const refreshMs = simple ? SIMPLE_REFRESH_MS : AUTO_REFRESH_MS;
@@ -15127,7 +15579,7 @@ function App() {
   const activeSimId = tabSims.some(a => a.id === activeSim) ? activeSim : tabSims[0] ? tabSims[0].id : null;
   const activeSimAcc = tabSims.find(a => a.id === activeSimId) || null;
   return React.createElement("div", {
-    className: "app"
+    className: 'app' + (isPhone && simpleWanted ? ' has-tabbar' : '')
   }, React.createElement("input", {
     ref: fileRef,
     type: "file",
@@ -15140,6 +15592,10 @@ function App() {
     className: "wrap"
   }, updateAvailable && React.createElement(UpdateBanner, null), React.createElement(SaveWarning, {
     owner: owner
+  }), iosHint && React.createElement(IosInstallHint, {
+    onClose: () => setUi({
+      iosHintDone: true
+    })
   }), React.createElement(Header, {
     btc: state.btc,
     priceLoading: loading,
@@ -15324,6 +15780,17 @@ function App() {
     state: state,
     update: update,
     onClose: () => setSnotesOpen(false)
+  }), isPhone && simpleWanted && React.createElement(MobileTabBar, {
+    tab: simple ? ['home', 'pyr', 'pos', 'wal'].includes(ui.mTab) ? ui.mTab : 'home' : 'full',
+    onTab: t => {
+      if (t === 'full') setForceFull(true);else {
+        setUi({
+          mTab: t
+        });
+        setForceFull(false);
+      }
+      window.scrollTo(0, 0);
+    }
   }));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App, null));
