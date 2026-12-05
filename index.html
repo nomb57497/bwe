@@ -1238,6 +1238,163 @@ html { -webkit-tap-highlight-color: transparent; }
 .m-install-x { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 22px; margin-left: auto; cursor: pointer; min-width: 32px; min-height: 32px; }
 @media (prefers-reduced-motion: reduce) { .m-step.cur .m-node, .m-link.last i, .m-link.last::before, .m-lvl-bar > span, .m-simple { animation: none; } }
 .app.has-tabbar .simple-back { display: none; }
+/* ── v4.0 ───────────────────────────────────────────────────────────── */
+/* Verrou */
+.lock { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: var(--surface-canvas);
+  padding-top: max(24px, env(safe-area-inset-top)); }
+.lock-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
+  padding: var(--space-6) var(--space-5); background: var(--surface-card); border: 1px solid var(--hairline); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+.lock-logo { font-size: 40px; line-height: 1; }
+.lock-title { font-weight: var(--weight-semibold); font-size: var(--text-md); display: flex; align-items: center; gap: var(--space-2); }
+.lock-form { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); }
+.lock-row { display: flex; gap: var(--space-2); }
+.lock-input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; font: 16px var(--font-sans); color: var(--text-primary);
+  background: var(--surface-canvas); border: 1px solid var(--hairline-strong); border-radius: var(--radius-md); }
+.lock-input:focus { outline: none; box-shadow: 0 0 0 3px var(--focus-ring); }
+.lock-eye { width: 46px; border: 1px solid var(--hairline); border-radius: var(--radius-md); background: var(--surface-canvas); color: var(--text-secondary); cursor: pointer; }
+.lock-btn { height: 46px; margin-top: var(--space-2); border: none; border-radius: var(--radius-md); background: var(--accent); color: var(--accent-contrast);
+  font: var(--weight-semibold) var(--text-sm) var(--font-sans); cursor: pointer; }
+.lock-btn:disabled { opacity: .5; cursor: default; }
+.lock-err { color: var(--loss); font-size: var(--text-sm); }
+.lock-dead { text-align: center; color: var(--loss); margin: 0; line-height: 1.5; }
+
+/* Paramètres */
+.algos-ta { width: 100%; height: 52vh; min-height: 260px; resize: vertical; padding: 12px; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--text-primary); background: var(--surface-canvas); border: 1px solid var(--hairline); border-radius: var(--radius-md); }
+
+/* Cloche + notifications */
+.bell { position: relative; appearance: none; width: 36px; height: 36px; display: grid; place-items: center; border: none; border-radius: var(--radius-md);
+  background: transparent; color: var(--text-secondary); cursor: pointer; }
+.bell:hover { background: var(--surface-active); color: var(--text-primary); }
+.bell-badge { position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--loss); color: #fff;
+  font: 700 10px/16px var(--font-sans); text-align: center; }
+.ntoast { position: fixed; z-index: 1900; left: 50%; transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top)); width: min(440px, calc(100vw - 24px));
+  display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; border-radius: var(--radius-lg); cursor: pointer;
+  background: var(--surface-elevated); border: 1px solid var(--hairline-strong); box-shadow: var(--shadow-lg); color: var(--text-primary);
+  font: var(--text-sm)/1.4 var(--font-sans); animation: mIn var(--motion-base) var(--ease-out); }
+.ntoast.win { border-left: 4px solid var(--gain); } .ntoast.loss { border-left: 4px solid var(--loss); } .ntoast.warn { border-left: 4px solid var(--warn); }
+.ncfg { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-3); border-bottom: 1px solid var(--hairline); }
+.nchk { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.nlist { display: flex; flex-direction: column; gap: var(--space-2); }
+.nitem { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-canvas);
+  border-left: 3px solid var(--hairline-strong); font-size: var(--text-sm); }
+.nitem.win { border-left-color: var(--gain); } .nitem.loss { border-left-color: var(--loss); } .nitem.warn { border-left-color: var(--warn); }
+.nitem-h { display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+
+/* Bascule USDC / % */
+.unit-sw { appearance: none; display: inline-flex; margin-left: 4px; padding: 2px; border: 1px solid var(--hairline); border-radius: var(--radius-full);
+  background: var(--surface-canvas); cursor: pointer; font: var(--weight-semibold) 11px/1 var(--font-sans); }
+.unit-sw span { padding: 4px 8px; border-radius: var(--radius-full); color: var(--text-muted); }
+.unit-sw span.on { background: var(--surface-active); color: var(--text-primary); }
+.pctv { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.pctv.big { font-size: var(--text-3xl); line-height: 1.15; }
+.pctv.up { color: var(--gain); } .pctv.dn { color: var(--loss); }
+
+/* Protection du cran + ligne de plage */
+.prot { display: flex; flex-direction: column; gap: 6px; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-canvas); border: 1px solid var(--hairline); }
+.prot-pos { font-size: var(--text-xs); }
+.prot-l { font-size: var(--text-sm); line-height: 1.45; }
+.prot-l.ok { color: var(--gain); }
+.prot-l.win { color: var(--gain); font-weight: var(--weight-semibold); }
+.prot-l.todo b { color: var(--text-primary); }
+.rline { display: flex; flex-direction: column; gap: 6px; }
+.rline-top { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-xs); }
+.rline-v { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.rbar { position: relative; height: 8px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--loss) 22%, var(--surface-active)); }
+.rbar-work { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-full); background: color-mix(in srgb, var(--gain) 30%, var(--surface-active)); }
+.rbar-mk { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--text-primary);
+  box-shadow: 0 0 0 3px var(--surface-card); }
+.rline.warn .rbar-mk { background: var(--warn); animation: pgBlink 1s ease-in-out infinite; }
+.rline-warn { font-size: var(--text-sm); color: var(--warn); font-weight: var(--weight-semibold); }
+
+/* Encadrés */
+.box { gap: var(--space-3); }
+.box-head { display: flex; align-items: center; gap: var(--space-2); }
+.box-toggle { appearance: none; border: none; background: transparent; padding: 0; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-primary); font-family: var(--font-sans); }
+.box-chev { color: var(--text-muted); font-size: 12px; }
+.box-sum { margin-left: auto; }
+.box-body { display: flex; flex-direction: column; gap: var(--space-3); }
+.box-go { border-color: var(--gain); box-shadow: 0 0 0 1px var(--gain), 0 0 22px -6px var(--gain); }
+.chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: var(--weight-semibold);
+  background: var(--surface-active); color: var(--text-secondary); line-height: 1.4; }
+.chip.ok { background: var(--gain-soft); color: var(--gain); } .chip.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.chip.go { background: var(--gain); color: #0B0E13; animation: pgBlink 1.2s ease-in-out infinite; }
+.mb-tf { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+.mchart { position: relative; height: 230px; border-radius: var(--radius-md); background: var(--surface-canvas); border: 1px solid var(--hairline); overflow: hidden; }
+.mchart svg { display: block; }
+.mb-avis { font-size: var(--text-sm); line-height: 1.5; color: var(--text-secondary); }
+.mb-avis b { color: var(--text-primary); }
+.q { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--hairline); align-items: flex-start; }
+.q > * { max-width: 100%; }
+.q-t { font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+.linkish { appearance: none; border: none; background: none; padding: 0; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: var(--text-xs) var(--font-sans); }
+.peda { font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
+.peda p { margin: 0 0 8px; }
+.peda b { color: var(--text-primary); }
+.peda-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); line-height: 1.5; color: var(--text-secondary); }
+.props, .rk { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); }
+.prop-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.prop-tf { font-weight: var(--weight-semibold); }
+.prop-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rk-sum { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); line-height: 1.5; }
+.nm-last { font-size: var(--text-sm); line-height: 1.5; }
+.nm-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--space-3); font-size: var(--text-sm); }
+.nm-verdict { font-size: var(--text-sm); line-height: 1.5; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-canvas); }
+.nm-verdict.warn { background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.nm-verdict.ok { background: var(--gain-soft); }
+.nm-action { font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: 1.5; }
+.go-banner { padding: var(--space-3); border-radius: var(--radius-md); background: var(--gain-soft); color: var(--gain); font-size: var(--text-sm); }
+.conf-list { display: flex; flex-direction: column; }
+.conf-it { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--space-2); padding: 8px 0; border-top: 1px solid var(--hairline); font-size: var(--text-sm); }
+.conf-m { font-weight: var(--weight-bold); text-align: center; color: var(--text-muted); }
+.conf-it.ok .conf-m { color: var(--gain); } .conf-it.ko .conf-m { color: var(--loss); }
+.conf-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; line-height: 1.45; }
+.conf-txt .muted { flex-basis: 100%; }
+.conf-v { font-size: 11px; font-weight: var(--weight-bold); text-transform: uppercase; padding: 1px 6px; border-radius: 4px; }
+.conf-v.long { color: var(--gain); background: var(--gain-soft); } .conf-v.short { color: var(--loss); background: var(--loss-soft); }
+
+/* Pyramide : trades par cran, protection, valeur à n % */
+.m-side { margin-left: 8px; font-size: 11px; font-weight: var(--weight-medium); color: var(--text-muted); }
+.m-prot { font-size: 12px; line-height: 1.4; }
+.m-prot.ok { color: var(--gain); } .m-prot.ko { color: var(--warn); } .m-prot.na { color: var(--text-muted); }
+.m-trn { font-size: 12px; color: var(--text-secondary); }
+.m-step.has-tr { cursor: pointer; }
+.m-trades { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px 46px; }
+.m-tr { appearance: none; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; text-align: left;
+  min-height: 40px; padding: 6px 10px; border: 1px solid var(--hairline); border-radius: var(--radius-md); background: var(--surface-canvas);
+  color: var(--text-primary); font: var(--text-sm) var(--font-sans); cursor: pointer; border-left: 3px solid var(--gain); }
+.m-tr.loss { border-left-color: var(--loss); }
+.m-tr-n { font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.m-tr-l { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-tr.win .m-tr-v { color: var(--gain); } .m-tr.loss .m-tr-v { color: var(--loss); }
+.m-lsum { position: relative; }
+.m-lsum > .ds-iconbtn, .m-lsum > button:last-child { margin-left: auto; align-self: flex-start; }
+.td { display: flex; flex-direction: column; }
+.td-head { display: flex; align-items: center; gap: var(--space-2); padding-bottom: var(--space-2); }
+.td-row { display: flex; justify-content: space-between; gap: var(--space-3); padding: 7px 0; border-top: 1px solid var(--hairline); font-size: var(--text-sm); }
+.td-net { font-weight: var(--weight-semibold); }
+
+/* Vue complète */
+.kpi-wrap { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.kpi-wrap > .kpi-col { flex: 1; }
+.min-btn { position: absolute; top: 10px; right: 10px; z-index: 2; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--hairline);
+  border-radius: var(--radius-md); background: var(--surface-card); color: var(--text-secondary); cursor: pointer; }
+.min-btn:hover { color: var(--text-primary); }
+.dash.kpi-min, .dash.evo-min { grid-template-columns: 1fr; }
+.minbar { appearance: none; display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 48px; padding: 0 var(--space-4);
+  border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--surface-card); color: var(--text-primary); cursor: pointer; font-family: var(--font-sans); text-align: left; }
+.minbar-go { margin-left: auto; color: var(--text-muted); font-size: var(--text-xs); }
+.evo-tools { display: inline-flex; gap: 2px; margin-left: auto; }
+.evo-stack { display: flex; flex-direction: column; gap: var(--space-3); flex: 1; min-height: 0; }
+.panel.evo-fs { position: fixed; inset: 0; z-index: 1500; margin: 0; border-radius: 0; display: flex; flex-direction: column;
+  padding: calc(var(--space-3) + env(safe-area-inset-top)) calc(var(--space-4) + env(safe-area-inset-right)) calc(var(--space-3) + env(safe-area-inset-bottom)) calc(var(--space-4) + env(safe-area-inset-left)); }
+.fs-split { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.evo-fs .chart-body { flex: 1; min-height: 120px; height: auto; }
+.evo-fs .btc-strip { border-bottom: none; padding-bottom: 0; }
+.fs-div { height: 18px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; flex: none; }
+.fs-div > span { width: 64px; height: 5px; border-radius: 3px; background: var(--hairline-strong); }
+.fs-div:hover > span { background: var(--text-muted); }
+.panel-controls { flex-wrap: wrap; }
 
 </style>
 <script>/**
@@ -3783,6 +3940,7 @@ __ds_ns.Modal = __ds_scope.Modal;
 <body>
 <div id="root"></div>
 <script>
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const {
   useState,
   useEffect,
@@ -4440,7 +4598,7 @@ function hlOrdersById(histOrders) {
 }
 function mapHlFills(raw, ordersById, address) {
   const addr = (address || '').toLowerCase();
-  return (raw || []).slice().sort((a, b) => b.time - a.time).slice(0, 200).map(f => {
+  return (raw || []).slice().sort((a, b) => b.time - a.time).slice(0, HL_FILLS_KEEP).map(f => {
     const ot = ordersById && ordersById[f.oid] || '';
     const liq = f.dir === 'Liquidation' || f.liquidation && String(f.liquidation.liquidatedUser || '').toLowerCase() === addr;
     const kind = liq ? 'liq' : /take profit/i.test(ot) ? 'tp' : /stop/i.test(ot) ? 'sl' : null;
@@ -4732,7 +4890,7 @@ function mapHlSpotNote(spot) {
   if (!others.length) return null;
   return others.map(b => b.coin).slice(0, 4).join(', ') + (others.length > 4 ? '…' : '');
 }
-async function fetchHlData(address, full) {
+async function fetchHlData(address, full, deep = false) {
   const [ch, orders, spot] = await Promise.all([hlFetch({
     type: 'clearinghouseState',
     user: address
@@ -4767,6 +4925,13 @@ async function fetchHlData(address, full) {
     out.ledger = ledger;
     out.fills = fills;
     out.histOrders = histOrders;
+    if (deep) {
+      try {
+        out.fillsDeep = await fetchHlFillsDeep(address);
+      } catch (e) {
+        console.warn('Reprise profonde des fills impossible :', e);
+      }
+    }
   }
   return out;
 }
@@ -5916,7 +6081,8 @@ function BtcStrip({
   hover,
   setHover,
   setHoverX,
-  priceHistory
+  priceHistory,
+  fixedHeight = null
 }) {
   const ref = useRef(null);
   const {
@@ -6014,7 +6180,7 @@ function BtcStrip({
     className: "btc-strip-body",
     ref: ref,
     style: {
-      height
+      height: fixedHeight || height
     }
   }, !has ? React.createElement("div", {
     className: "chart-empty"
@@ -6051,7 +6217,7 @@ function BtcStrip({
     hideX: true,
     zoomButtons: false,
     yLog: log
-  })), React.createElement("div", {
+  })), !fixedHeight && React.createElement("div", {
     className: "btc-strip-foot"
   }, full && fs && fs.src ? React.createElement("span", {
     className: "muted"
@@ -6067,8 +6233,12 @@ function BtcStrip({
     onDoubleClick: () => setHeight(phone ? 110 : 140)
   })));
 }
-const APP_VERSION = '3.2';
+const APP_VERSION = '4.0';
 const CHANGELOG = [{
+  v: '4.0',
+  date: '05/12/2026',
+  items: ['Historique Hyperliquid cumulatif : les fills ne sont plus remplacés à chaque synchro mais fusionnés avec ceux déjà enregistrés (reprise profonde une fois par wallet), et partent dans l’export JSON. Le journal des trades était déjà conservé.', 'Mot de passe au démarrage (empreinte chiffrée dans le code, jamais le mot de passe en clair) ; accès bloqué définitivement sur l’appareil après 3 erreurs.', 'Paramètres « algos_apercu » (Algo_Id_phase_macro, Algo_prep_next_move, Algo_confluence, Pyramide, Notifications) : éditables, importables en .json, sauvegardés avec les données.', 'Aperçu : bascule USDC / %, valeur du prochain palier masquée avec les montants, protection du cran (SL pour retomber au cran d’avant, TP pour passer le suivant + 20 % de marge, message de confirmation quand c’est en place), position dans la plage de range toujours visible.', 'Encadré « Contexte macro » : avis de l’algo sur 6 mois en 1h / 4h / 1D / 1W (supports, résistances, sommets / creux, tendance), graphe annoté, questionnaire intra / inter range, largeur du range et marge de sécurité, pédagogie.', 'Encadré « Prochain move » : analyse 1h depuis la dernière clôture (déplacement, bougies d’exhaust, position dans le range) et action conseillée.', 'Encadré « Corrélation / confluence » : range (prix et temps), mèches 1D / 4h / 1h, sessions Asie / Europe / US, RSI, funding, volume, phase macro, prochain move ; GO notifié quand tout est réuni.', 'Pyramide : une icône par niveau, paliers masquables, valeur à 3 % à côté de chaque palier, trades de chaque cran numérotés (7.1, 7.2…) avec leur détail, état du SL de protection du cran.', 'Notifications (dans l’appli et système) : nouveau cran, niveau atteint, valider le cran, mettre à jour SL / TP, bord de plage, sortie de range, exhaust, GO, liquidation proche.', 'iPhone : Positions et Wallets regroupés dans l’onglet Portefeuille.', 'Vue complète : encadré de valeur totale et graphe d’évolution réductibles, déplacement au doigt dans les graphes zoomés, plein écran scindé BTC en haut / évolution en bas avec séparation réglable.']
+}, {
   v: '3.2',
   date: '05/12/2026',
   items: ['iPhone : barre d’onglets en bas façon appli (Aperçu · Pyramide · Positions · Wallets · Complet), un écran par onglet.', 'Onglet Pyramide : échelle des 24 niveaux avec leurs seuils en clair, du 1er au sommet, nœud du niveau actuel qui scintille (« Tu es ici »), progression vers le suivant, écran centré automatiquement sur ton niveau ; réglage du fil des moves au même endroit.', 'Aperçu : carte de progression de niveau et « Série » (le fil des moves à l’horizontale, du plus ancien au plus récent, avec 🔥 le nombre de gains d’affilée).', 'Mode appli : prise en charge de l’encoche et de la barre d’accueil, ajout à l’écran d’accueil avec icône et plein écran, invitation à l’installation dans Safari.']
@@ -6139,6 +6309,1991 @@ function VersionBadge() {
   }, "v", APP_VERSION), open && React.createElement(ChangelogModal, {
     onClose: () => setOpen(false)
   }));
+}
+const HL_FILLS_KEEP = 12000;
+const hlFillKey = f => f.at + '|' + f.oid + '|' + f.dir;
+function mergeHlFills(old, fresh) {
+  const m = new Map();
+  for (const f of old || []) m.set(hlFillKey(f), f);
+  for (const f of fresh || []) m.set(hlFillKey(f), f);
+  return [...m.values()].sort((a, b) => a.at < b.at ? 1 : a.at > b.at ? -1 : 0).slice(0, HL_FILLS_KEEP);
+}
+async function fetchHlFillsDeep(address) {
+  const out = [];
+  let cursor = 0;
+  for (let i = 0; i < 8; i++) {
+    const page = await hlFetch({
+      type: 'userFillsByTime',
+      user: address,
+      startTime: cursor,
+      aggregateByTime: true
+    });
+    if (!Array.isArray(page) || !page.length) break;
+    out.push(...page);
+    const maxT = Math.max(...page.map(f => f.time || 0));
+    if (!(maxT + 1 > cursor) || page.length < 2000) break;
+    cursor = maxT + 1;
+  }
+  return out;
+}
+const LOCK_SALT = 'c63b061cac219f050f4a9b9948e50103';
+const LOCK_PBKDF2 = '4afe92a1ba40b12d3450f84dd6f07c3b61b43e6c94d31d7361f4364ab065af63';
+const LOCK_FAST = '095a306b67287acad9e980ff1d0cea736e8bf1cd1a651853abeecf9507c08351';
+const LOCK_MAX = 3;
+const hexOf = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function lockCheck(pw) {
+  const enc = new TextEncoder();
+  if (window.crypto && crypto.subtle) {
+    try {
+      const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+      const salt = new Uint8Array(LOCK_SALT.match(/../g).map(h => parseInt(h, 16)));
+      const bits = await crypto.subtle.deriveBits({
+        name: 'PBKDF2',
+        hash: 'SHA-256',
+        salt,
+        iterations: 150000
+      }, key, 256);
+      return hexOf(bits) === LOCK_PBKDF2;
+    } catch (e) {
+      try {
+        return hexOf(await crypto.subtle.digest('SHA-256', enc.encode(LOCK_SALT + pw))) === LOCK_FAST;
+      } catch (e2) {}
+    }
+  }
+  return false;
+}
+const lsGet = k => {
+  try {
+    return localStorage.getItem(k);
+  } catch (e) {
+    return null;
+  }
+};
+const lsSet = (k, v) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch (e) {}
+};
+function LockGate({
+  children
+}) {
+  const [ok, setOk] = useState(() => {
+    try {
+      return sessionStorage.getItem('bwe3.lock.ok') === '1';
+    } catch (e) {
+      return false;
+    }
+  });
+  const [dead, setDead] = useState(() => lsGet('bwe3.lock.dead') === '1');
+  const [fails, setFails] = useState(() => parseInt(lsGet('bwe3.lock.fails') || '0', 10) || 0);
+  const [pw, setPw] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const [show, setShow] = useState(false);
+  if (ok && !dead) return children;
+  const submit = async e => {
+    e.preventDefault();
+    if (busy || !pw) return;
+    setBusy(true);
+    const good = await lockCheck(pw);
+    setBusy(false);
+    if (good) {
+      lsSet('bwe3.lock.fails', '0');
+      try {
+        sessionStorage.setItem('bwe3.lock.ok', '1');
+      } catch (er) {}
+      setOk(true);
+      return;
+    }
+    const n = fails + 1;
+    setFails(n);
+    lsSet('bwe3.lock.fails', String(n));
+    setPw('');
+    if (n >= LOCK_MAX) {
+      lsSet('bwe3.lock.dead', '1');
+      setDead(true);
+    } else setErr('Mot de passe incorrect — il te reste ' + (LOCK_MAX - n) + ' essai' + (LOCK_MAX - n > 1 ? 's' : '') + '.');
+  };
+  return React.createElement("div", {
+    className: "lock"
+  }, React.createElement("div", {
+    className: "lock-card"
+  }, React.createElement("div", {
+    className: "lock-logo"
+  }, "\u20BF"), React.createElement("div", {
+    className: "lock-title"
+  }, "BTC Wallets Evolution ", React.createElement("span", {
+    className: "ver-badge"
+  }, "v", APP_VERSION)), dead ? React.createElement("p", {
+    className: "lock-dead"
+  }, "Acc\xE8s bloqu\xE9 d\xE9finitivement sur cet appareil apr\xE8s ", LOCK_MAX, " mots de passe erron\xE9s.") : React.createElement("form", {
+    onSubmit: submit,
+    className: "lock-form"
+  }, React.createElement("label", {
+    className: "muted",
+    htmlFor: "lock-pw"
+  }, "Mot de passe"), React.createElement("div", {
+    className: "lock-row"
+  }, React.createElement("input", {
+    id: "lock-pw",
+    className: "lock-input",
+    type: show ? 'text' : 'password',
+    value: pw,
+    autoFocus: true,
+    autoComplete: "current-password",
+    onChange: e => {
+      setPw(e.target.value);
+      setErr(null);
+    }
+  }), React.createElement("button", {
+    type: "button",
+    className: "lock-eye",
+    "aria-label": show ? 'Masquer' : 'Afficher',
+    onClick: () => setShow(!show)
+  }, show ? React.createElement(IEyeOff, null) : React.createElement(IEye, null))), err && React.createElement("span", {
+    className: "lock-err",
+    role: "alert"
+  }, err), !err && fails > 0 && React.createElement("span", {
+    className: "lock-err"
+  }, LOCK_MAX - fails, " essai", LOCK_MAX - fails > 1 ? 's' : '', " restant", LOCK_MAX - fails > 1 ? 's' : '', " avant blocage d\xE9finitif."), React.createElement("button", {
+    type: "submit",
+    className: "lock-btn",
+    disabled: busy || !pw
+  }, busy ? 'Vérification…' : 'Déverrouiller'))));
+}
+const DEFAULT_ALGOS = {
+  Algo_Id_phase_macro: {
+    lookbackDays: 180,
+    timeframes: ['1h', '4h', '1d', '1w'],
+    defaultTf: '4h',
+    pivotWindow: {
+      '1h': 12,
+      '4h': 6,
+      '1d': 3,
+      '1w': 2
+    },
+    touchTolerancePct: 1.5,
+    minTouches: 2,
+    minRangeWidthPct: 3,
+    rangeMinWeeks: 2,
+    breakoutPct: 3,
+    securityMarginPct: 10,
+    edgeAlertPct: 15,
+    reboundPct: 3
+  },
+  Algo_prep_next_move: {
+    minMovePct: 1.5,
+    wickBodyRatio: 2,
+    reopenMaxRangePos: 50,
+    oppositeMinRangePos: 70
+  },
+  Algo_confluence: {
+    rangeEdgeZonePct: 25,
+    earlyRangeMaxPct: 40,
+    typicalRangeWeeks: 8,
+    wickLookback: {
+      '1h': 24,
+      '4h': 30,
+      '1d': 20
+    },
+    rsiPeriod: 14,
+    rsiHigh: 70,
+    rsiLow: 30,
+    fundingHighPct: 0.01,
+    volumeSpikeRatio: 1.5,
+    goMinDirectional: 3
+  },
+  Pyramide: {
+    slStepLeverage: 10,
+    tpMarginPct: 20,
+    sidePct: 3
+  },
+  Notifications: {
+    enabled: true,
+    system: true
+  }
+};
+const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
+function deepMerge(base, over) {
+  if (!isObj(base)) return over === undefined ? base : over;
+  const out = {
+    ...base
+  };
+  for (const k of Object.keys(over || {})) out[k] = isObj(base[k]) && isObj(over[k]) ? deepMerge(base[k], over[k]) : over[k];
+  return out;
+}
+const algosOf = state => deepMerge(DEFAULT_ALGOS, state && state.algos || {});
+function AlgosModal({
+  state,
+  update,
+  onClose
+}) {
+  useEsc(onClose);
+  const [txt, setTxt] = useState(() => JSON.stringify({
+    algos_apercu: algosOf(state)
+  }, null, 2));
+  const [err, setErr] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const fileRef = useRef(null);
+  const parse = t => {
+    const j = JSON.parse(t);
+    const a = j && j.algos_apercu ? j.algos_apercu : j;
+    if (!isObj(a)) throw new Error('Objet JSON attendu');
+    return a;
+  };
+  const save = () => {
+    try {
+      const a = parse(txt);
+      update(s => {
+        s.algos = a;
+      });
+      onClose();
+    } catch (e) {
+      setErr('JSON invalide : ' + e.message);
+    }
+  };
+  const onFile = f => {
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const a = parse(r.result);
+        setTxt(JSON.stringify({
+          algos_apercu: deepMerge(DEFAULT_ALGOS, a)
+        }, null, 2));
+        setErr(null);
+      } catch (e) {
+        setErr('Fichier invalide : ' + e.message);
+      }
+    };
+    r.readAsText(f);
+  };
+  return React.createElement(Modal, {
+    open: true,
+    title: "Param\xE8tres des algos (algos_apercu)",
+    width: "wide",
+    onClose: onClose,
+    footer: React.createElement(React.Fragment, null, React.createElement(Button, {
+      onClick: () => {
+        setTxt(JSON.stringify({
+          algos_apercu: DEFAULT_ALGOS
+        }, null, 2));
+        setErr(null);
+      }
+    }, "Valeurs par d\xE9faut"), React.createElement(Button, {
+      onClick: onClose
+    }, "Annuler"), React.createElement(Button, {
+      variant: "primary",
+      onClick: save
+    }, "Enregistrer"))
+  }, React.createElement("div", {
+    className: "stack"
+  }, React.createElement("span", {
+    className: "muted"
+  }, "Algo_Id_phase_macro, Algo_prep_next_move, Algo_confluence, Pyramide et Notifications sont regroup\xE9s dans un seul objet. Enregistr\xE9 avec tes donn\xE9es (inclus dans l\u2019export JSON)."), React.createElement("textarea", {
+    className: "algos-ta",
+    value: txt,
+    spellCheck: false,
+    onChange: e => {
+      setTxt(e.target.value);
+      setErr(null);
+    }
+  }), err && React.createElement("span", {
+    className: "lock-err"
+  }, err), React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 'var(--space-2)',
+      flexWrap: 'wrap'
+    }
+  }, React.createElement(Button, {
+    size: "sm",
+    onClick: () => fileRef.current && fileRef.current.click()
+  }, "Importer un .json"), React.createElement(Button, {
+    size: "sm",
+    onClick: () => {
+      try {
+        navigator.clipboard.writeText(txt).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1500);
+        });
+      } catch (e) {}
+    }
+  }, copied ? 'Copié !' : 'Copier'), React.createElement("input", {
+    ref: fileRef,
+    type: "file",
+    accept: "application/json,.json",
+    hidden: true,
+    onChange: e => {
+      onFile(e.target.files[0]);
+      e.target.value = '';
+    }
+  }))));
+}
+function GlobalHosts({
+  state,
+  update
+}) {
+  const [algos, setAlgos] = useState(false);
+  const [notifs, setNotifs] = useState(false);
+  useEffect(() => {
+    const a = () => setAlgos(true),
+      n = () => setNotifs(true);
+    window.addEventListener('bwe:algos', a);
+    window.addEventListener('bwe:notifs', n);
+    return () => {
+      window.removeEventListener('bwe:algos', a);
+      window.removeEventListener('bwe:notifs', n);
+    };
+  }, []);
+  return React.createElement(React.Fragment, null, algos && React.createElement(AlgosModal, {
+    state: state,
+    update: update,
+    onClose: () => setAlgos(false)
+  }), notifs && React.createElement(NotifCenter, {
+    state: state,
+    update: update,
+    onClose: () => setNotifs(false)
+  }), React.createElement(NotifToast, null));
+}
+const openAlgos = () => window.dispatchEvent(new Event('bwe:algos'));
+const openNotifs = () => window.dispatchEvent(new Event('bwe:notifs'));
+const MKT_TF_MS = {
+  '1h': 3600e3,
+  '4h': 4 * 3600e3,
+  '1d': 86400e3,
+  '1w': 7 * 86400e3
+};
+const mkt = {
+  c: {},
+  at: {},
+  ctx: null,
+  ctxAt: 0,
+  err: null,
+  v: 0
+};
+const mktSubs = new Set();
+const mktPing = () => {
+  mkt.v++;
+  mktSubs.forEach(f => f(mkt.v));
+};
+let mktBusy = false;
+async function loadMarket(days) {
+  if (mktBusy) return;
+  mktBusy = true;
+  const now = Date.now();
+  try {
+    for (const tf of ['1h', '4h', '1d', '1w']) {
+      const ttl = tf === '1h' ? 4 * 60e3 : 15 * 60e3;
+      if (mkt.c[tf] && now - (mkt.at[tf] || 0) < ttl) continue;
+      const raw = await hlFetch({
+        type: 'candleSnapshot',
+        req: {
+          coin: 'BTC',
+          interval: tf,
+          startTime: now - (days + 7) * 86400e3,
+          endTime: now
+        }
+      });
+      mkt.c[tf] = (raw || []).map(k => ({
+        t: k.t,
+        o: hlNum(k.o),
+        h: hlNum(k.h),
+        l: hlNum(k.l),
+        c: hlNum(k.c),
+        v: hlNum(k.v)
+      })).filter(k => k.c > 0).sort((a, b) => a.t - b.t);
+      mkt.at[tf] = Date.now();
+      mktPing();
+    }
+    if (!mkt.ctx || now - mkt.ctxAt > 4 * 60e3) {
+      const [meta, ctxs] = await hlFetch({
+        type: 'metaAndAssetCtxs'
+      });
+      const i = ((meta || {}).universe || []).findIndex(u => u.name === 'BTC');
+      const c = i >= 0 ? (ctxs || [])[i] : null;
+      if (c) mkt.ctx = {
+        funding: hlNum(c.funding),
+        oi: hlNum(c.openInterest),
+        premium: hlNum(c.premium),
+        vol24: hlNum(c.dayNtlVlm),
+        mark: hlNum(c.markPx)
+      };
+      mkt.ctxAt = Date.now();
+    }
+    mkt.err = null;
+  } catch (e) {
+    mkt.err = e.message;
+    console.warn('Données de marché indisponibles :', e);
+  } finally {
+    mktBusy = false;
+    mktPing();
+  }
+}
+function useMarket(days = 180) {
+  const [, setV] = useState(mkt.v);
+  useEffect(() => {
+    mktSubs.add(setV);
+    loadMarket(days);
+    const id = setInterval(() => loadMarket(days), 60e3);
+    return () => {
+      mktSubs.delete(setV);
+      clearInterval(id);
+    };
+  }, [days]);
+  return mkt;
+}
+const wickInfo = k => {
+  const body = Math.max(Math.abs(k.c - k.o), k.c * 0.0004);
+  return {
+    body,
+    up: k.h - Math.max(k.o, k.c),
+    dn: Math.min(k.o, k.c) - k.l
+  };
+};
+function exhaustOf(k, ratio, avgRange) {
+  const w = wickInfo(k);
+  if (avgRange && k.h - k.l < avgRange * 0.7) return null;
+  if (w.up > ratio * w.body && w.up >= w.dn) return 'haut';
+  if (w.dn > ratio * w.body && w.dn > w.up) return 'bas';
+  return null;
+}
+const avgRangeOf = cs => cs.length ? cs.reduce((s, k) => s + (k.h - k.l), 0) / cs.length : 0;
+function rsiOf(cs, n) {
+  if (cs.length < n + 2) return null;
+  let g = 0,
+    l = 0;
+  for (let i = 1; i <= n; i++) {
+    const d = cs[i].c - cs[i - 1].c;
+    if (d > 0) g += d;else l -= d;
+  }
+  g /= n;
+  l /= n;
+  for (let i = n + 1; i < cs.length; i++) {
+    const d = cs[i].c - cs[i - 1].c;
+    g = (g * (n - 1) + Math.max(0, d)) / n;
+    l = (l * (n - 1) + Math.max(0, -d)) / n;
+  }
+  return l === 0 ? 100 : 100 - 100 / (1 + g / l);
+}
+function pivotsOf(cs, k) {
+  const hi = [],
+    lo = [];
+  for (let i = k; i < cs.length - k; i++) {
+    let isH = true,
+      isL = true;
+    for (let j = i - k; j <= i + k; j++) {
+      if (j === i) continue;
+      if (cs[j].h > cs[i].h) isH = false;
+      if (cs[j].l < cs[i].l) isL = false;
+      if (!isH && !isL) break;
+    }
+    if (isH) hi.push({
+      t: cs[i].t,
+      v: cs[i].h,
+      i
+    });
+    if (isL) lo.push({
+      t: cs[i].t,
+      v: cs[i].l,
+      i
+    });
+  }
+  return {
+    hi,
+    lo
+  };
+}
+function zonesOf(points, tolPct) {
+  const s = points.slice().sort((a, b) => a.v - b.v);
+  const out = [];
+  for (const p of s) {
+    const z = out[out.length - 1];
+    if (z && (p.v - z.mean) / z.mean * 100 <= tolPct) {
+      z.pts.push(p);
+      z.mean = z.pts.reduce((a, q) => a + q.v, 0) / z.pts.length;
+    } else out.push({
+      pts: [p],
+      mean: p.v
+    });
+  }
+  return out.map(z => ({
+    price: z.mean,
+    min: Math.min(...z.pts.map(p => p.v)),
+    max: Math.max(...z.pts.map(p => p.v)),
+    touches: z.pts.length,
+    first: Math.min(...z.pts.map(p => p.t)),
+    last: Math.max(...z.pts.map(p => p.t)),
+    pts: z.pts
+  }));
+}
+const slopeOf = pts => {
+  if (pts.length < 2) return 0;
+  const n = pts.length,
+    mx = pts.reduce((s, p) => s + p.t, 0) / n,
+    my = pts.reduce((s, p) => s + p.v, 0) / n;
+  let a = 0,
+    b = 0;
+  for (const p of pts) {
+    a += (p.t - mx) * (p.v - my);
+    b += (p.t - mx) ** 2;
+  }
+  return b ? a / b * 86400e3 / my * 100 : 0;
+};
+function analyzeRange(cs, tf, P) {
+  if (!cs || cs.length < 30) return null;
+  const k = (P.pivotWindow || {})[tf] || 4;
+  const last = cs[cs.length - 1].c;
+  const {
+    hi,
+    lo
+  } = pivotsOf(cs, k);
+  const tMin = cs[0].t,
+    tMax = cs[cs.length - 1].t,
+    span = Math.max(1, tMax - tMin);
+  const weight = z => z.pts.reduce((s, p) => s + 1 + (p.t - tMin) / span, 0);
+  const R = zonesOf(hi, P.touchTolerancePct).filter(z => z.touches >= P.minTouches);
+  const S = zonesOf(lo, P.touchTolerancePct).filter(z => z.touches >= P.minTouches);
+  let best = null;
+  for (const s of S) for (const r of R) {
+    if (r.price <= s.price) continue;
+    const w = (r.price - s.price) / s.price * 100;
+    if (w < P.minRangeWidthPct) continue;
+    const start = Math.max(Math.min(s.first, r.first), tMin);
+    const inner = cs.filter(c => c.t >= start);
+    const inside = inner.filter(c => c.c >= s.min * (1 - P.breakoutPct / 100) && c.c <= r.max * (1 + P.breakoutPct / 100)).length / Math.max(1, inner.length);
+    if (inside < 0.75) continue;
+    const ageW = (tMax - start) / (7 * 86400e3);
+    const recent = Math.max(s.last, r.last) - tMin;
+    const score = weight(s) + weight(r) + inside * 3 + Math.min(ageW, 12) * 0.2 + recent / span * 2 - w * 0.02;
+    if (!best || score > best.score) best = {
+      s,
+      r,
+      score,
+      start,
+      inside,
+      widthPct: w
+    };
+  }
+  let out;
+  if (best) {
+    out = {
+      lo: best.s.price,
+      hi: best.r.price,
+      sZone: best.s,
+      rZone: best.r,
+      start: best.start,
+      widthPct: best.widthPct,
+      approx: false
+    };
+  } else {
+    const tail = cs.slice(-Math.max(20, Math.floor(cs.length / 4)));
+    const l = Math.min(...tail.map(c => c.l)),
+      h = Math.max(...tail.map(c => c.h));
+    out = {
+      lo: l,
+      hi: h,
+      sZone: null,
+      rZone: null,
+      start: tail[0].t,
+      widthPct: (h - l) / l * 100,
+      approx: true
+    };
+  }
+  const b = P.breakoutPct / 100;
+  const phase = last > out.hi * (1 + b) ? 'inter' : last < out.lo * (1 - b) ? 'inter' : 'intra';
+  const dir = last > out.hi * (1 + b) ? 'up' : last < out.lo * (1 - b) ? 'down' : null;
+  const outPct = dir === 'up' ? (last / out.hi - 1) * 100 : dir === 'down' ? (1 - last / out.lo) * 100 : 0;
+  const sh = slopeOf(hi.slice(-4)),
+    sl = slopeOf(lo.slice(-4));
+  const trend = sh > 0.05 && sl > 0.05 ? 'haussier' : sh < -0.05 && sl < -0.05 ? 'baissier' : 'latéral';
+  const ageDays = (tMax - out.start) / 86400e3;
+  return {
+    tf,
+    ...out,
+    last,
+    phase,
+    dir,
+    outPct,
+    trend,
+    ageDays,
+    pivHi: hi,
+    pivLo: lo,
+    valid: !out.approx && ageDays >= P.rangeMinWeeks * 7
+  };
+}
+function rangeWork(lo, hi, marginPct, price) {
+  if (!(hi > lo) || !(price > 0)) return null;
+  const m = (hi - lo) * marginPct / 100;
+  const wlo = lo + m,
+    whi = hi - m;
+  return {
+    lo,
+    hi,
+    wlo,
+    whi,
+    widthPct: (hi - lo) / lo * 100,
+    workPct: (whi - wlo) / wlo * 100,
+    pos: (price - lo) / (hi - lo) * 100,
+    posW: (price - wlo) / (whi - wlo) * 100
+  };
+}
+function sessionInfo(now = new Date()) {
+  const loc = tz => {
+    const p = new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz,
+      hour: '2-digit',
+      minute: '2-digit',
+      weekday: 'short',
+      hour12: false
+    }).formatToParts(now);
+    const g = t => (p.find(x => x.type === t) || {}).value;
+    return {
+      h: parseInt(g('hour'), 10) % 24 + parseInt(g('minute'), 10) / 60,
+      wd: g('weekday')
+    };
+  };
+  const mk = [{
+    id: 'asie',
+    name: 'Asie (Tokyo)',
+    tz: 'Asia/Tokyo',
+    o: 9,
+    c: 15
+  }, {
+    id: 'europe',
+    name: 'Europe (Londres)',
+    tz: 'Europe/London',
+    o: 8,
+    c: 16.5
+  }, {
+    id: 'us',
+    name: 'US (New York)',
+    tz: 'America/New_York',
+    o: 9.5,
+    c: 16
+  }].map(s => {
+    const l = loc(s.tz);
+    const wk = l.wd !== 'Sat' && l.wd !== 'Sun';
+    const open = wk && l.h >= s.o && l.h < s.c;
+    const since = open ? l.h - s.o : null;
+    let until = s.o - l.h;
+    if (until <= 0) until += 24;
+    return {
+      ...s,
+      open,
+      since,
+      until,
+      weekday: wk
+    };
+  });
+  const openNow = mk.filter(s => s.open);
+  const fresh = openNow.filter(s => s.id !== 'asie' && s.since <= 2);
+  const overlap = openNow.some(s => s.id === 'europe') && openNow.some(s => s.id === 'us');
+  const next = mk.filter(s => !s.open).sort((a, b) => a.until - b.until)[0] || null;
+  return {
+    list: mk,
+    openNow,
+    fresh,
+    overlap,
+    next,
+    weekend: !mk.some(s => s.weekday)
+  };
+}
+const hm = h => {
+  const H = Math.floor(h),
+    M = Math.round((h - H) * 60);
+  return H + ' h ' + String(M).padStart(2, '0');
+};
+function mainPosition(accounts, th, price) {
+  const rows = [];
+  const scan = a => {
+    if (a.source === 'hyperliquid') {
+      for (const p of ((a.hl || {}).snapshot || {}).positions || []) {
+        const dir = p.side === 'long' ? 1 : -1;
+        const mark = p.size > 0 ? p.entryPrice + p.latent / (p.size * dir) : null;
+        rows.push({
+          acc: a,
+          coin: p.coin,
+          side: p.side,
+          size: p.size,
+          entry: p.entryPrice,
+          mark,
+          sl: p.sl,
+          tp: p.tp,
+          lev: p.leverage,
+          liq: p.liqPrice,
+          latent: p.latent
+        });
+      }
+    } else {
+      for (const p of (a.positions || []).filter(x => x.status === 'open')) {
+        const size = p.entryPrice > 0 ? p.margin * p.leverage / p.entryPrice : 0;
+        rows.push({
+          acc: a,
+          coin: 'BTC',
+          side: p.side,
+          size,
+          entry: p.entryPrice,
+          mark: price,
+          sl: p.sl,
+          tp: p.tp,
+          lev: p.leverage,
+          liq: posLiqPrice(p),
+          latent: price != null ? posPnlOpen(p, price) : 0
+        });
+      }
+    }
+  };
+  if (th && th.acc) scan(th.acc);
+  if (!rows.length) for (const a of accounts) scan(a);
+  const ok = rows.filter(r => r.mark > 0 && r.size > 0);
+  return ok.sort((x, y) => y.size * y.mark - x.size * x.mark)[0] || null;
+}
+function protectionOf(E, pos, P) {
+  const pp = pyramidPos(E);
+  const L = pp.reached > 0 ? PYR_LEVELS[pp.reached - 1] : null;
+  const N = pp.next;
+  const target = N ? N.at * (1 + P.tpMarginPct / 100) : null;
+  const out = {
+    pp,
+    L,
+    N,
+    target,
+    pos
+  };
+  if (pos) {
+    const dir = pos.side === 'long' ? 1 : -1;
+    const eqAt = px => E + pos.size * dir * (px - pos.mark);
+    out.eqAt = eqAt;
+    out.slPx = L ? pos.mark - dir * Math.max(0, E - L.at) / pos.size : null;
+    out.tpPx = target != null ? pos.mark + dir * (target - E) / pos.size : null;
+    out.slOk = pos.sl != null && L != null && eqAt(pos.sl) >= L.at * 0.999;
+    out.slLow = pos.sl != null && L != null && !out.slOk;
+    out.tpOk = pos.tp != null && target != null && eqAt(pos.tp) >= target * 0.999;
+    out.tpLow = pos.tp != null && target != null && !out.tpOk;
+    out.validate = N && E >= N.at;
+  }
+  const lev = P.slStepLeverage || 10;
+  out.hypo = {
+    lev,
+    slPct: L && E > 0 ? (E - L.at) / E / lev * 100 : null,
+    tpPct: target != null && E > 0 ? (target - E) / E / lev * 100 : null
+  };
+  return out;
+}
+function levelTrades(th, eqRealizedNow) {
+  const ms = th.moves;
+  const after = new Array(ms.length);
+  let acc = eqRealizedNow;
+  for (let i = ms.length - 1; i >= 0; i--) {
+    after[i] = acc;
+    acc -= ms[i].net;
+  }
+  const map = {};
+  let reached = pyramidPos(acc).reached;
+  ms.forEach((m, i) => {
+    const target = Math.min(PYR_N, reached + 1);
+    const list = map[target] || (map[target] = []);
+    list.push({
+      ...m,
+      num: target + '.' + (list.length + 1),
+      eqBefore: after[i] - m.net,
+      eqAfter: after[i]
+    });
+    const nr = pyramidPos(after[i]).reached;
+    if (nr >= target || nr < reached) reached = nr;
+  });
+  return map;
+}
+function moveDetail(m) {
+  if (m.pos) {
+    const p = m.pos;
+    return {
+      side: p.side,
+      coin: 'BTC',
+      entry: p.entryPrice,
+      exit: p.exitPrice,
+      lev: p.leverage,
+      margin: p.margin,
+      t0: new Date(p.openedAt).getTime(),
+      t1: new Date(p.closedAt).getTime(),
+      feeIn: p.openFee || 0,
+      feeOut: p.closeFee || 0,
+      net: m.net,
+      size: p.entryPrice > 0 ? p.margin * p.leverage / p.entryPrice : null
+    };
+  }
+  const r = m.rec || {};
+  const cap = r.cap || {},
+    x = cap.exit || {},
+    at = cap.atOpen || {};
+  const fills = ((m.acc.hl || {}).fills || []).filter(f => f.coin === r.coin && /^Open/.test(f.dir) && new Date(f.at).getTime() >= r.t0 - 1000 && (r.t1 == null || new Date(f.at).getTime() <= r.t1 + 1000));
+  return {
+    side: r.side,
+    coin: r.coin,
+    entry: cap.avgEntry || null,
+    exit: x.avgExit != null ? x.avgExit : null,
+    lev: at.leverage || null,
+    margin: at.margin || null,
+    t0: r.t0,
+    t1: r.t1,
+    feeIn: fills.length ? fills.reduce((s, f) => s + (f.fee || 0), 0) : null,
+    feeOut: x.fees != null ? x.fees : null,
+    net: m.net,
+    size: cap.sizeOpened || null
+  };
+}
+const durFmt = ms => {
+  if (!(ms >= 0)) return '—';
+  const m = Math.round(ms / 60e3);
+  if (m < 60) return m + ' min';
+  const h = Math.floor(m / 60);
+  if (h < 48) return h + ' h ' + String(m % 60).padStart(2, '0');
+  return Math.floor(h / 24) + ' j ' + h % 24 + ' h';
+};
+function TradeModal({
+  m,
+  onClose
+}) {
+  useEsc(onClose);
+  const d = moveDetail(m);
+  const row = (k, v) => React.createElement("div", {
+    className: "td-row"
+  }, React.createElement("span", {
+    className: "muted"
+  }, k), React.createElement("span", {
+    className: "num"
+  }, v));
+  const px = v => v == null ? '—' : numFmt(v, v < 10 ? 4 : 2);
+  const fee = v => v == null ? '—' : numFmt(v, 2);
+  return React.createElement(Modal, {
+    open: true,
+    title: 'Trade ' + (m.num || ''),
+    width: "narrow",
+    onClose: onClose,
+    footer: React.createElement(Button, {
+      variant: "primary",
+      onClick: onClose
+    }, "Fermer")
+  }, React.createElement("div", {
+    className: "td"
+  }, React.createElement("div", {
+    className: "td-head"
+  }, React.createElement(Badge, {
+    tone: d.side === 'long' ? 'long' : 'short',
+    size: "sm"
+  }, d.side === 'long' ? 'Long' : 'Short'), React.createElement("span", null, d.coin), React.createElement("span", {
+    className: "muted"
+  }, "\xB7 ", m.acc.name)), row('Prix d’entrée', px(d.entry)), row('Prix de sortie', px(d.exit)), row('Variation', d.entry && d.exit ? ((d.exit / d.entry - 1) * 100 * (d.side === 'long' ? 1 : -1)).toFixed(2).replace('.', ',') + ' %' : '—'), row('Levier', d.lev ? 'x' + d.lev : '—'), row('Marge', d.margin != null ? numFmt(d.margin, 2) : '—'), row('Taille', d.size != null ? numFmt(d.size, 4) + ' ' + d.coin : '—'), row('Ouverture', d.t0 ? new Date(d.t0).toLocaleString('fr-FR', {
+    dateStyle: 'short',
+    timeStyle: 'short'
+  }) : '—'), row('Clôture', d.t1 ? new Date(d.t1).toLocaleString('fr-FR', {
+    dateStyle: 'short',
+    timeStyle: 'short'
+  }) : '—'), row('Durée', d.t0 && d.t1 ? durFmt(d.t1 - d.t0) : '—'), row('Frais d’entrée', fee(d.feeIn)), row('Frais de sortie', fee(d.feeOut)), React.createElement("div", {
+    className: "td-row td-net"
+  }, React.createElement("span", null, "B\xE9n\xE9fice net"), React.createElement("span", {
+    className: "num",
+    style: {
+      color: d.net >= 0 ? 'var(--gain)' : 'var(--loss)'
+    }
+  }, (d.net >= 0 ? '+' : MINUS) + numFmt(Math.abs(d.net), 2))), m.eqBefore != null && row('Valeur avant → après', numFmt(m.eqBefore, 0) + ' → ' + numFmt(m.eqAfter, 0))));
+}
+function useApercu(state, ui, agg, price) {
+  const A = algosOf(state);
+  const M = useMarket(A.Algo_Id_phase_macro.lookbackDays);
+  const accounts = state.accounts || [];
+  const th = useMemo(() => threadMoves(accounts, state, ui), [accounts, state.journal, ui.threadAcc, ui.threadStart]);
+  const pos = useMemo(() => mainPosition(accounts, th, price), [accounts, th, price]);
+  const prot = protectionOf(agg.equity, pos, A.Pyramide);
+  const ctx = state.ctx || {};
+  const PM = A.Algo_Id_phase_macro;
+  const ranges = useMemo(() => {
+    const out = {};
+    for (const tf of PM.timeframes) {
+      const cs = M.c[tf];
+      if (!cs) continue;
+      const cut = Date.now() - PM.lookbackDays * 86400e3;
+      out[tf] = analyzeRange(cs.filter(c => c.t >= cut), tf, PM);
+    }
+    return out;
+  }, [M.v, JSON.stringify(PM)]);
+  const tf = ctx.tf && ranges[ctx.tf] ? ctx.tf : ranges[PM.defaultTf] ? PM.defaultTf : Object.keys(ranges)[0];
+  const algoR = tf ? ranges[tf] : null;
+  const px = price || (M.c['1h'] && M.c['1h'].length ? M.c['1h'][M.c['1h'].length - 1].c : null);
+  const userRange = ctx.rangeKnown && ctx.lo > 0 && ctx.hi > ctx.lo;
+  const lo = userRange ? ctx.lo : algoR ? algoR.lo : null,
+    hi = userRange ? ctx.hi : algoR ? algoR.hi : null;
+  const work = lo != null ? rangeWork(lo, hi, PM.securityMarginPct, px) : null;
+  const algoPhase = algoR ? algoR.phase : null;
+  let phase = ctx.phase || algoPhase;
+  let interDir = algoR ? algoR.dir : null;
+  if (userRange && px) {
+    const b = PM.breakoutPct / 100;
+    if (px > hi * (1 + b)) {
+      interDir = 'up';
+      if (!ctx.phase) phase = 'inter';
+    } else if (px < lo * (1 - b)) {
+      interDir = 'down';
+      if (!ctx.phase) phase = 'inter';
+    } else if (!ctx.phase) {
+      phase = 'intra';
+      interDir = null;
+    }
+  }
+  const prep = useMemo(() => prepNextMove(th, M.c['1h'], work, A.Algo_prep_next_move, pos), [th, M.v, work && Math.round(work.posW), JSON.stringify(A.Algo_prep_next_move), !!pos]);
+  const conf = confluenceOf({
+    M,
+    work,
+    ranges,
+    phase,
+    interDir,
+    prep,
+    A,
+    px
+  });
+  const rebound = phase === 'inter' ? reboundOf(M.c['1h'], interDir, lo, hi, PM.reboundPct) : null;
+  return {
+    A,
+    M,
+    th,
+    pos,
+    prot,
+    ranges,
+    tf,
+    algoR,
+    px,
+    work,
+    phase,
+    algoPhase,
+    interDir,
+    userRange,
+    prep,
+    conf,
+    rebound
+  };
+}
+function reboundOf(cs, dir, lo, hi, pct) {
+  if (!cs || !dir || lo == null) return null;
+  const i0 = cs.findIndex(c => dir === 'up' ? c.c > hi : c.c < lo);
+  if (i0 < 0) return null;
+  const seg = cs.slice(i0);
+  let ext = seg[0],
+    extI = 0;
+  seg.forEach((c, i) => {
+    if (dir === 'up' ? c.h > ext.h : c.l < ext.l) {
+      ext = c;
+      extI = i;
+    }
+  });
+  const after = seg.slice(extI);
+  const back = dir === 'up' ? (ext.h - Math.min(...after.map(c => c.l))) / ext.h * 100 : (Math.max(...after.map(c => c.h)) - ext.l) / ext.l * 100;
+  return {
+    extreme: dir === 'up' ? ext.h : ext.l,
+    at: ext.t,
+    back,
+    done: back >= pct
+  };
+}
+function prepNextMove(th, cs1h, work, P, openPos) {
+  const last = th && th.all.length ? th.all[th.all.length - 1] : null;
+  if (!last) return {
+    state: 'none',
+    title: 'Aucun move clôturé sur le compte suivi.'
+  };
+  const d = moveDetail(last);
+  const exitPx = d.exit;
+  const side = d.side;
+  const out = {
+    last,
+    d,
+    side,
+    exitPx,
+    openPos: !!openPos
+  };
+  if (!cs1h || !cs1h.length || !exitPx) return {
+    ...out,
+    state: 'wait',
+    title: 'Données 1 h en cours de chargement…'
+  };
+  const since = cs1h.filter(c => c.t + 3600e3 > last.t);
+  const px = cs1h[cs1h.length - 1].c;
+  const dir = side === 'long' ? 1 : -1;
+  const move = (px - exitPx) / exitPx * 100;
+  const cont = move * dir;
+  const avg = avgRangeOf(cs1h.slice(-200));
+  const want = side === 'long' ? 'haut' : 'bas';
+  let exh = null;
+  for (const c of since) {
+    if (exhaustOf(c, P.wickBodyRatio, avg) === want) exh = c;
+  }
+  const posB = work ? side === 'long' ? work.posW : 100 - work.posW : null;
+  Object.assign(out, {
+    move,
+    cont,
+    exh,
+    posB,
+    hours: since.length,
+    px
+  });
+  if (exh) {
+    out.state = 'exhaust';
+    out.title = 'Fermée au bon moment : signe limite de retournement';
+    out.text = 'Une bougie d’exhaust (mèche ' + (want === 'haut' ? 'haute' : 'basse') + ' > ' + P.wickBodyRatio + '× le corps) s’est formée le ' + new Date(exh.t).toLocaleString('fr-FR', {
+      dateStyle: 'short',
+      timeStyle: 'short'
+    }) + '.';
+    if (posB != null && posB >= P.oppositeMinRangePos) {
+      out.action = 'Ouvrir une position ' + (side === 'long' ? 'short' : 'long') + ' (opposée au move précédent) : on est assez ' + (side === 'long' ? 'haut' : 'bas') + ' dans le range.';
+      out.dirHint = side === 'long' ? 'short' : 'long';
+    } else {
+      out.action = 'Pas assez ' + (side === 'long' ? 'haut' : 'bas') + ' dans le range : mouvement transitoire, patiente jusqu’à des signes limites plus ' + (side === 'long' ? 'haut' : 'bas') + '.';
+      out.dirHint = null;
+    }
+  } else if (cont >= P.minMovePct) {
+    out.state = 'early';
+    out.title = 'Position fermée trop tôt : le prix continue dans le sens du pari';
+    out.text = 'Le prix a encore ' + (dir > 0 ? 'monté' : 'baissé') + ' de ' + Math.abs(move).toFixed(1).replace('.', ',') + ' % depuis la clôture, sans bougie d’exhaust.';
+    if (posB != null && posB <= P.reopenMaxRangePos) {
+      out.action = 'Réouvrir un ' + side + ' : on n’est pas trop ' + (side === 'long' ? 'haut' : 'bas') + ' dans le range.';
+      out.dirHint = side;
+    } else {
+      out.action = 'Patienter : attendre une mèche d’exhaust et la confluence avant de prendre le move opposé.';
+      out.dirHint = null;
+    }
+  } else {
+    out.state = 'transit';
+    out.title = 'Position fermée au bon moment, sans signe limite';
+    out.text = 'Le prix a bougé de ' + (move >= 0 ? '+' : MINUS) + Math.abs(move).toFixed(1).replace('.', ',') + ' % depuis la clôture : très probablement transitoire avant de reprendre son cours.';
+    out.action = 'Patienter le temps d’observer des signes limites.';
+    out.dirHint = null;
+  }
+  return out;
+}
+function confluenceOf({
+  M,
+  work,
+  ranges,
+  phase,
+  interDir,
+  prep,
+  A,
+  px
+}) {
+  const C = A.Algo_confluence,
+    PM = A.Algo_Id_phase_macro;
+  const items = [];
+  const add = (id, label, vote, detail, kind = 'dir') => items.push({
+    id,
+    label,
+    vote,
+    detail,
+    kind
+  });
+  if (work) {
+    const p = work.pos;
+    if (p >= 100 - C.rangeEdgeZonePct) add('rangeY', 'Position dans le range (prix)', 'short', 'Partie haute (' + Math.round(p) + ' %) : fermer les longs, chercher le short.');else if (p <= C.rangeEdgeZonePct) add('rangeY', 'Position dans le range (prix)', 'long', 'Partie basse (' + Math.round(p) + ' %) : fermer les shorts, chercher le long.');else add('rangeY', 'Position dans le range (prix)', null, 'Milieu de range (' + Math.round(p) + ' %) : pas d’avantage.');
+  } else add('rangeY', 'Position dans le range (prix)', null, 'Range non identifié.');
+  const r = ranges[(A.Algo_Id_phase_macro || {}).defaultTf] || Object.values(ranges)[0];
+  if (r && phase === 'intra') {
+    const f = r.ageDays / (C.typicalRangeWeeks * 7) * 100;
+    add('rangeT', 'Position dans le range (temps)', f <= C.earlyRangeMaxPct ? 'ok' : 'ko', 'Range commencé il y a ' + Math.round(r.ageDays) + ' j (' + Math.round(f) + ' % d’une durée typique de ' + C.typicalRangeWeeks + ' sem.) : ' + (f <= C.earlyRangeMaxPct ? 'tôt, oscillations encore probables.' : 'avancé, confiance réduite.'), 'support');
+  } else add('rangeT', 'Position dans le range (temps)', null, phase === 'inter' ? 'Hors range (migration en cours).' : 'Range non identifié.', 'support');
+  for (const tf of ['1d', '4h', '1h']) {
+    const cs = M.c[tf];
+    if (!cs || cs.length < 10) {
+      add('wick' + tf, 'Mèches ' + tf.toUpperCase(), null, 'Chargement…');
+      continue;
+    }
+    const n = (C.wickLookback || {})[tf] || 24;
+    const avg = avgRangeOf(cs.slice(-100));
+    const seg = cs.slice(-n);
+    let up = 0,
+      dn = 0;
+    for (const c of seg) {
+      const e = exhaustOf(c, A.Algo_prep_next_move.wickBodyRatio, avg);
+      if (e === 'haut') up++;else if (e === 'bas') dn++;
+    }
+    const v = dn > up ? 'long' : up > dn ? 'short' : null;
+    add('wick' + tf, 'Mèches ' + tf.toUpperCase(), v, n + ' dernières bougies : ' + up + ' rejet' + (up > 1 ? 's' : '') + ' par le haut, ' + dn + ' par le bas.');
+  }
+  const se = sessionInfo();
+  const ok = !se.weekend && (se.fresh.length > 0 || se.overlap);
+  add('session', 'Plage horaire / ouvertures', ok ? 'ok' : 'ko', (se.openNow.length ? 'Ouvert : ' + se.openNow.map(s => s.name).join(', ') : 'Aucune grande place ouverte') + (se.overlap ? ' · chevauchement Europe / US' : '') + (se.next ? ' · prochaine ouverture : ' + se.next.name + ' dans ' + hm(se.next.until) : ''), 'support');
+  const rsi = rsiOf((M.c['4h'] || []).slice(-200), C.rsiPeriod);
+  add('rsi', 'RSI ' + C.rsiPeriod + ' (4h)', rsi == null ? null : rsi >= C.rsiHigh ? 'short' : rsi <= C.rsiLow ? 'long' : null, rsi == null ? 'Chargement…' : Math.round(rsi) + (rsi >= C.rsiHigh ? ' : surachat' : rsi <= C.rsiLow ? ' : survente' : ' : neutre'));
+  const fu = M.ctx ? M.ctx.funding * 100 : null;
+  add('funding', 'Funding Hyperliquid', fu == null ? null : fu >= C.fundingHighPct ? 'short' : fu <= -C.fundingHighPct ? 'long' : null, fu == null ? 'Chargement…' : (fu >= 0 ? '+' : '') + fu.toFixed(4).replace('.', ',') + ' %/h' + (fu >= C.fundingHighPct ? ' : longs surchargés' : fu <= -C.fundingHighPct ? ' : shorts surchargés' : ' : équilibré'));
+  const v1 = M.c['1h'] || [];
+  if (v1.length > 30) {
+    const lastV = v1[v1.length - 1].v,
+      avgV = v1.slice(-25, -1).reduce((s, c) => s + c.v, 0) / 24;
+    const spike = avgV > 0 && lastV / avgV >= C.volumeSpikeRatio;
+    add('volume', 'Volume 1h', spike ? 'ok' : 'ko', 'Bougie en cours : ' + (avgV > 0 ? (lastV / avgV).toFixed(1).replace('.', ',') : '—') + '× la moyenne 24 h' + (spike ? ' (confirmation)' : ''), 'support');
+  }
+  add('phase', 'Phase macro', phase === 'inter' ? interDir === 'up' ? 'long' : interDir === 'down' ? 'short' : null : null, phase === 'inter' ? 'Inter range ' + (interDir === 'up' ? 'haussier : aller dans le sens du mouvement (long).' : 'baissier : aller dans le sens du mouvement (short).') : phase === 'intra' ? 'Intra range : on surfe les oscillations.' : 'Non déterminée.');
+  add('prep', 'Préparation du prochain move', prep && prep.dirHint ? prep.dirHint : null, prep && prep.action ? prep.action : prep && prep.title || '—');
+  const dirs = items.filter(i => i.kind === 'dir' && (i.vote === 'long' || i.vote === 'short'));
+  const nL = dirs.filter(i => i.vote === 'long').length,
+    nS = dirs.filter(i => i.vote === 'short').length;
+  const lead = nL > nS ? 'long' : nS > nL ? 'short' : null;
+  const supportsOk = items.filter(i => i.kind === 'support' && i.vote === 'ok').length;
+  const go = lead && Math.max(nL, nS) >= C.goMinDirectional && Math.min(nL, nS) === 0 && supportsOk >= 1 ? lead : null;
+  return {
+    items,
+    nL,
+    nS,
+    lead,
+    go,
+    supportsOk
+  };
+}
+const notif = {
+  log: (() => {
+    try {
+      return JSON.parse(lsGet('bwe3.notif.log') || '[]');
+    } catch (e) {
+      return [];
+    }
+  })(),
+  subs: new Set(),
+  toast: null
+};
+const notifSave = () => lsSet('bwe3.notif.log', JSON.stringify(notif.log.slice(0, 80)));
+const notifPing = () => notif.subs.forEach(f => f(Date.now()));
+function useNotifs() {
+  const [, setV] = useState(0);
+  useEffect(() => {
+    notif.subs.add(setV);
+    return () => notif.subs.delete(setV);
+  }, []);
+  return notif;
+}
+let swReg = null;
+function initSw() {
+  if (!('serviceWorker' in navigator) || !/^https:/.test(location.protocol)) return;
+  navigator.serviceWorker.register('sw.js').then(r => {
+    swReg = r;
+  }).catch(() => {});
+}
+function pushNotif(key, title, body, tone, cfg) {
+  const seen = (() => {
+    try {
+      return JSON.parse(lsGet('bwe3.notif.seen') || '{}');
+    } catch (e) {
+      return {};
+    }
+  })();
+  if (seen[key]) return;
+  seen[key] = Date.now();
+  const keys = Object.keys(seen);
+  if (keys.length > 400) keys.sort((a, b) => seen[a] - seen[b]).slice(0, keys.length - 300).forEach(k => delete seen[k]);
+  lsSet('bwe3.notif.seen', JSON.stringify(seen));
+  const n = {
+    id: uid(),
+    key,
+    title,
+    body,
+    tone: tone || 'info',
+    at: Date.now(),
+    read: false
+  };
+  notif.log.unshift(n);
+  notifSave();
+  notif.toast = n;
+  notifPing();
+  setTimeout(() => {
+    if (notif.toast === n) {
+      notif.toast = null;
+      notifPing();
+    }
+  }, 7000);
+  if (cfg && cfg.system && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    try {
+      if (swReg && swReg.showNotification) swReg.showNotification(title, {
+        body,
+        icon: 'apple-touch-icon.png',
+        tag: key
+      });else new Notification(title, {
+        body,
+        tag: key
+      });
+    } catch (e) {}
+  }
+}
+function NotifEngine({
+  state,
+  ui,
+  agg,
+  price,
+  today
+}) {
+  const ap = useApercu(state, ui, agg, price);
+  const cfg = ap.A.Notifications;
+  useEffect(() => {
+    initSw();
+  }, []);
+  const E = agg.equity;
+  const sig = [Math.round(E), ap.pos && ap.pos.sl, ap.pos && ap.pos.tp, ap.M.v, ap.th.moves.length, ap.conf.go, ap.phase, ap.prep && ap.prep.state].join('|');
+  useEffect(() => {
+    if (!cfg.enabled || !(E > 0)) return;
+    const pp = ap.prot.pp;
+    const prev = parseInt(lsGet('bwe3.notif.reached') || '-1', 10);
+    if (prev >= 0 && pp.reached > prev) {
+      const L = PYR_LEVELS[pp.reached - 1];
+      const tierUp = PYR_LEVELS[prev] && PYR_LEVELS[prev].tier !== L.tier;
+      pushNotif('lvl-up-' + pp.reached + '-' + todayStr(), '🎉 Nouveau cran passé', 'Niveau ' + pp.reached + ' atteint ' + (L.emoji || '') + (tierUp ? ' · ' + PYRAMID[L.tier].medal + ' ' + PYRAMID[L.tier].name + ' (x' + PYRAMID[L.tier].lev + ' · ' + PYRAMID[L.tier].pct + ')' : ''), 'win', cfg);
+    } else if (prev >= 0 && pp.reached < prev) {
+      pushNotif('lvl-down-' + pp.reached + '-' + todayStr(), '⚠️ Retour au niveau ' + pp.reached, 'La valeur totale est repassée sous le seuil du niveau ' + prev + '.', 'loss', cfg);
+    }
+    lsSet('bwe3.notif.reached', String(pp.reached));
+    const p = ap.pos,
+      pr = ap.prot;
+    if (p) {
+      const pk = p.acc.id + ':' + p.coin + ':' + p.side + ':' + Math.round(p.entry);
+      if (pr.validate) pushNotif('validate-' + pk + '-' + pp.next.n, '✅ Valide ton cran', 'Le niveau ' + pp.next.n + ' est atteint en latent : ferme ta position pour le valider.', 'win', cfg);
+      if (pr.L && !pr.slOk && pr.slPx) pushNotif('sl-' + pk + '-' + pp.reached, '🛡 Mets à jour ton SL', 'Place ton SL à ' + numFmt(pr.slPx, 0) + ' pour pouvoir retourner au plus au niveau ' + pr.L.n + ' (' + numFmt(pr.L.at, 0) + ').', 'warn', cfg);
+      if (pr.N && !pr.tpOk && pr.tpPx) pushNotif('tp-' + pk + '-' + pp.reached, '🎯 Mets à jour ton TP', 'TP à ' + numFmt(pr.tpPx, 0) + ' pour passer le niveau ' + pr.N.n + ' avec +' + ap.A.Pyramide.tpMarginPct + ' % de marge.', 'info', cfg);
+      if (p.liq && p.mark && Math.abs(p.mark - p.liq) / p.mark * 100 <= 5) pushNotif('liq-' + pk + '-' + todayStr(), '🚨 Liquidation proche', 'Le prix est à moins de 5 % de la liquidation (' + numFmt(p.liq, 0) + ').', 'loss', cfg);
+      const w = ap.work,
+        edge = ap.A.Algo_Id_phase_macro.edgeAlertPct;
+      if (w && ap.phase === 'intra') {
+        if (p.side === 'long' && w.posW >= 100 - edge) pushNotif('edge-' + pk + '-' + todayStr(), '📈 Bord haut de la plage', 'Tu approches du haut de la zone de travail (' + Math.round(w.posW) + ' %) : pense à clôturer ton long.', 'warn', cfg);
+        if (p.side === 'short' && w.posW <= edge) pushNotif('edge-' + pk + '-' + todayStr(), '📉 Bord bas de la plage', 'Tu approches du bas de la zone de travail (' + Math.round(w.posW) + ' %) : pense à clôturer ton short.', 'warn', cfg);
+      }
+    }
+    const lm = ap.th.moves[ap.th.moves.length - 1];
+    if (lm && lm.net < 0) pushNotif('loss-' + (lm.key || lm.t), '❌ Move perdant', 'Tu n’as plus droit qu’à un essai.', 'loss', cfg);
+    if (ap.phase === 'inter' && ap.interDir) pushNotif('inter-' + ap.interDir + '-' + todayStr(), ap.interDir === 'up' ? '🚀 Sortie de range par le haut' : '🪂 Sortie de range par le bas', 'Inter range : abandonne les positions ' + (ap.interDir === 'up' ? 'short' : 'long') + ' et suis le mouvement jusqu’au premier rebond violent.', 'warn', cfg);
+    if (ap.prep && ap.prep.state === 'exhaust' && ap.prep.exh) pushNotif('exh-' + ap.prep.exh.t, '🕯 Bougie d’exhaust', ap.prep.title + '. ' + (ap.prep.action || ''), 'info', cfg);
+    if (ap.conf.go) pushNotif('go-' + ap.conf.go + '-' + Math.floor(Date.now() / (6 * 3600e3)), '🟢 GO ' + ap.conf.go.toUpperCase(), 'Tous les critères de confluence sont réunis pour un ' + ap.conf.go + '.', 'win', cfg);
+  }, [sig, cfg.enabled]);
+  return null;
+}
+const IBell = () => React.createElement("svg", {
+  width: "18",
+  height: "18",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("path", {
+  d: "M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z",
+  stroke: "currentColor",
+  strokeWidth: "1.7",
+  strokeLinejoin: "round"
+}), React.createElement("path", {
+  d: "M10 20.5a2 2 0 0 0 4 0",
+  stroke: "currentColor",
+  strokeWidth: "1.7",
+  strokeLinecap: "round"
+}));
+function NotifBell() {
+  const n = useNotifs();
+  const unread = n.log.filter(x => !x.read).length;
+  return React.createElement("button", {
+    type: "button",
+    className: "bell",
+    "aria-label": 'Notifications' + (unread ? ' (' + unread + ' non lues)' : ''),
+    onClick: openNotifs
+  }, React.createElement(IBell, null), unread > 0 && React.createElement("span", {
+    className: "bell-badge"
+  }, unread > 9 ? '9+' : unread));
+}
+function NotifToast() {
+  const n = useNotifs();
+  const t = n.toast;
+  if (!t) return null;
+  return React.createElement("button", {
+    type: "button",
+    className: 'ntoast ' + t.tone,
+    onClick: () => {
+      n.toast = null;
+      notifPing();
+      openNotifs();
+    }
+  }, React.createElement("b", null, t.title), React.createElement("span", null, t.body));
+}
+function NotifCenter({
+  state,
+  update,
+  onClose
+}) {
+  useEsc(onClose);
+  const n = useNotifs();
+  const cfg = algosOf(state).Notifications;
+  const [perm, setPerm] = useState(typeof Notification !== 'undefined' ? Notification.permission : 'unsupported');
+  useEffect(() => {
+    n.log.forEach(x => {
+      x.read = true;
+    });
+    notifSave();
+    notifPing();
+  }, []);
+  const ask = async () => {
+    try {
+      const r = await Notification.requestPermission();
+      setPerm(r);
+      if (r === 'granted') pushNotif('test-' + Date.now(), '🔔 Notifications activées', 'Tu seras prévenu des crans, SL / TP, bords de plage et GO.', 'info', {
+        system: true
+      });
+    } catch (e) {}
+  };
+  const setCfg = patch => update(s => {
+    s.algos = deepMerge(s.algos || {}, {
+      Notifications: patch
+    });
+  });
+  return React.createElement(Modal, {
+    open: true,
+    title: "Notifications",
+    width: "default",
+    onClose: onClose,
+    footer: React.createElement(React.Fragment, null, React.createElement(Button, {
+      onClick: () => {
+        n.log.length = 0;
+        notifSave();
+        notifPing();
+      }
+    }, "Tout effacer"), React.createElement(Button, {
+      variant: "primary",
+      onClick: onClose
+    }, "Fermer"))
+  }, React.createElement("div", {
+    className: "stack"
+  }, React.createElement("div", {
+    className: "ncfg"
+  }, React.createElement("label", {
+    className: "nchk"
+  }, React.createElement("input", {
+    type: "checkbox",
+    checked: !!cfg.enabled,
+    onChange: e => setCfg({
+      enabled: e.target.checked
+    })
+  }), " Notifications actives"), React.createElement("label", {
+    className: "nchk"
+  }, React.createElement("input", {
+    type: "checkbox",
+    checked: !!cfg.system,
+    onChange: e => setCfg({
+      system: e.target.checked
+    })
+  }), " Aussi en notification syst\xE8me"), perm === 'default' && React.createElement(Button, {
+    size: "sm",
+    onClick: ask
+  }, "Autoriser les notifications sur cet appareil"), perm === 'denied' && React.createElement("span", {
+    className: "muted"
+  }, "Notifications syst\xE8me refus\xE9es dans les r\xE9glages de l\u2019appareil."), perm === 'unsupported' && React.createElement("span", {
+    className: "muted"
+  }, "Notifications syst\xE8me indisponibles ici (sur iPhone : installe l\u2019appli sur l\u2019\xE9cran d\u2019accueil, iOS 16.4 ou plus).")), n.log.length === 0 ? React.createElement("span", {
+    className: "muted"
+  }, "Aucune notification pour l\u2019instant.") : React.createElement("div", {
+    className: "nlist"
+  }, n.log.map(x => React.createElement("div", {
+    key: x.id,
+    className: 'nitem ' + x.tone
+  }, React.createElement("div", {
+    className: "nitem-h"
+  }, React.createElement("b", null, x.title), React.createElement("span", {
+    className: "muted"
+  }, new Date(x.at).toLocaleString('fr-FR', {
+    dateStyle: 'short',
+    timeStyle: 'short'
+  }))), React.createElement("span", null, x.body))))));
+}
+const IGear = () => React.createElement("svg", {
+  width: "15",
+  height: "15",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("circle", {
+  cx: "12",
+  cy: "12",
+  r: "3",
+  stroke: "currentColor",
+  strokeWidth: "1.7"
+}), React.createElement("path", {
+  d: "M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  stroke: "currentColor",
+  strokeWidth: "1.4"
+}));
+function Box({
+  id,
+  title,
+  summary,
+  ui,
+  setUi,
+  children,
+  tone
+}) {
+  const min = !!(ui.boxMin || {})[id];
+  return React.createElement("section", {
+    className: 'simple-card box' + (tone ? ' box-' + tone : '')
+  }, React.createElement("div", {
+    className: "box-head"
+  }, React.createElement("button", {
+    type: "button",
+    className: "box-toggle",
+    "aria-expanded": !min,
+    onClick: () => setUi({
+      boxMin: {
+        ...(ui.boxMin || {}),
+        [id]: !min
+      }
+    })
+  }, React.createElement("span", {
+    className: "lbl"
+  }, title), React.createElement("span", {
+    className: "box-chev"
+  }, min ? '▸' : '▾')), summary && React.createElement("span", {
+    className: "box-sum"
+  }, summary), React.createElement(IconButton, {
+    size: "sm",
+    label: "Param\xE8tres des algos",
+    onClick: openAlgos
+  }, React.createElement(IGear, null))), !min && React.createElement("div", {
+    className: "box-body"
+  }, children));
+}
+const pctTxt = (v, d = 1) => (v >= 0 ? '+' : MINUS) + Math.abs(v).toFixed(d).replace('.', ',') + ' %';
+function ProtectCard({
+  ap,
+  hidden
+}) {
+  const pr = ap.prot,
+    p = ap.pos,
+    P = ap.A.Pyramide;
+  const lv = L => 'niveau ' + L.n + (hidden ? '' : ' (' + pyrFull(L.at) + ')');
+  if (!pr.N && !pr.L) return null;
+  return React.createElement("div", {
+    className: "prot"
+  }, p ? React.createElement(React.Fragment, null, React.createElement("div", {
+    className: "prot-pos muted"
+  }, p.acc.name, " \xB7 ", p.side === 'long' ? 'Long' : 'Short', " ", p.coin, " x", p.lev, " \xB7 entr\xE9e ", numFmt(p.entry, 0)), pr.L && (pr.slOk ? React.createElement("div", {
+    className: "prot-l ok"
+  }, "\uD83D\uDEE1 SL protection cran bien plac\xE9 \xE0 ", numFmt(p.sl, 0), " : au pire retour au ", lv(pr.L), ".") : React.createElement("div", {
+    className: "prot-l todo"
+  }, "\uD83D\uDEE1 ", pr.slLow ? 'SL trop loin (' + numFmt(p.sl, 0) + ') : ' : '', "Place ton SL \xE0 ", React.createElement("b", null, numFmt(pr.slPx, 0)), " pour retourner au plus au ", lv(pr.L), ".")), pr.N && (pr.tpOk ? React.createElement("div", {
+    className: "prot-l ok"
+  }, "\uD83C\uDFAF TP bien plac\xE9 \xE0 ", numFmt(p.tp, 0), " : passe le ", lv(pr.N), " avec +", P.tpMarginPct, " % de marge.") : React.createElement("div", {
+    className: "prot-l todo"
+  }, "\uD83C\uDFAF ", pr.tpLow ? 'TP trop court (' + numFmt(p.tp, 0) + ') : ' : '', "Place ton TP \xE0 ", React.createElement("b", null, numFmt(pr.tpPx, 0)), " pour passer le ", lv(pr.N), " + ", P.tpMarginPct, " % de marge.")), pr.validate && React.createElement("div", {
+    className: "prot-l win"
+  }, "\u2705 Le niveau ", pr.N.n, " est atteint en latent : ferme ta position pour valider le cran.")) : React.createElement(React.Fragment, null, React.createElement("div", {
+    className: "prot-pos muted"
+  }, "Aucune position ouverte \xB7 rep\xE8res pour un trade x", pr.hypo.lev, " sur tout le capital :"), pr.L && pr.hypo.slPct != null && React.createElement("div", {
+    className: "prot-l"
+  }, "\uD83D\uDEE1 SL \xE0 ", MINUS, pr.hypo.slPct.toFixed(2).replace('.', ','), " % du prix d\u2019entr\xE9e pour retourner au plus au ", lv(pr.L), "."), pr.N && pr.hypo.tpPct != null && React.createElement("div", {
+    className: "prot-l"
+  }, "\uD83C\uDFAF TP \xE0 +", pr.hypo.tpPct.toFixed(2).replace('.', ','), " % pour passer le ", lv(pr.N), " + ", P.tpMarginPct, " % de marge.")));
+}
+function RangeLine({
+  ap
+}) {
+  const w = ap.work;
+  if (!w || !ap.px) return null;
+  const edge = ap.A.Algo_Id_phase_macro.edgeAlertPct;
+  const p = ap.pos;
+  const warn = p && ap.phase === 'intra' && (p.side === 'long' && w.posW >= 100 - edge || p.side === 'short' && w.posW <= edge);
+  const posC = Math.max(0, Math.min(100, w.pos));
+  return React.createElement("div", {
+    className: 'rline' + (warn ? ' warn' : '')
+  }, React.createElement("div", {
+    className: "rline-top"
+  }, React.createElement("span", {
+    className: "muted"
+  }, "Plage ", numFmt(w.lo, 0), " \u2013 ", numFmt(w.hi, 0), ap.userRange ? '' : ' (proposée)'), React.createElement("span", {
+    className: "rline-v"
+  }, ap.phase === 'inter' ? ap.interDir === 'up' ? 'au-dessus ↑' : 'en dessous ↓' : Math.round(w.pos) + ' %')), React.createElement("div", {
+    className: "rbar"
+  }, React.createElement("span", {
+    className: "rbar-work",
+    style: {
+      left: (w.wlo - w.lo) / (w.hi - w.lo) * 100 + '%',
+      right: (w.hi - w.whi) / (w.hi - w.lo) * 100 + '%'
+    }
+  }), React.createElement("span", {
+    className: "rbar-mk",
+    style: {
+      left: posC + '%'
+    }
+  })), warn && React.createElement("div", {
+    className: "rline-warn"
+  }, p.side === 'long' ? 'Haut de plage proche : pense à clôturer ton long.' : 'Bas de plage proche : pense à clôturer ton short.'));
+}
+function MacroChart({
+  cs,
+  r,
+  work
+}) {
+  const ref = useRef(null);
+  const {
+    w,
+    h
+  } = useSize(ref);
+  if (!cs || cs.length < 5) return React.createElement("div", {
+    className: "mchart",
+    ref: ref
+  }, React.createElement("div", {
+    className: "chart-empty"
+  }, React.createElement("span", {
+    className: "muted"
+  }, "Chargement des bougies\u2026")));
+  const pad = {
+    l: 6,
+    r: 58,
+    t: 10,
+    b: 20
+  };
+  const iw = Math.max(10, w - pad.l - pad.r),
+    ih = Math.max(10, h - pad.t - pad.b);
+  const t0 = cs[0].t,
+    t1 = cs[cs.length - 1].t;
+  let lo = Math.min(...cs.map(c => c.l)),
+    hi = Math.max(...cs.map(c => c.h));
+  if (r) {
+    lo = Math.min(lo, r.lo);
+    hi = Math.max(hi, r.hi);
+  }
+  const py = (hi - lo) * 0.04;
+  lo -= py;
+  hi += py;
+  const X = t => pad.l + (t - t0) / Math.max(1, t1 - t0) * iw;
+  const Y = v => pad.t + (1 - (v - lo) / (hi - lo)) * ih;
+  const candles = cs.length <= 260;
+  const cw = Math.max(1, iw / cs.length * 0.7);
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => t0 + f * (t1 - t0));
+  return React.createElement("div", {
+    className: "mchart",
+    ref: ref
+  }, w > 0 && React.createElement("svg", {
+    width: w,
+    height: h
+  }, r && React.createElement("rect", {
+    x: pad.l,
+    width: iw,
+    y: Y(r.hi),
+    height: Math.max(1, Y(r.lo) - Y(r.hi)),
+    fill: "color-mix(in srgb, var(--accent) 7%, transparent)"
+  }), work && React.createElement("rect", {
+    x: pad.l,
+    width: iw,
+    y: Y(work.whi),
+    height: Math.max(1, Y(work.wlo) - Y(work.whi)),
+    fill: "color-mix(in srgb, var(--gain) 9%, transparent)",
+    stroke: "color-mix(in srgb, var(--gain) 40%, transparent)",
+    strokeDasharray: "4 4"
+  }), r && [['R', r.hi, 'var(--loss)'], ['S', r.lo, 'var(--gain)']].map(([k, v, col]) => React.createElement("g", {
+    key: k
+  }, React.createElement("line", {
+    x1: pad.l,
+    x2: pad.l + iw,
+    y1: Y(v),
+    y2: Y(v),
+    stroke: col,
+    strokeWidth: "1.4"
+  }), React.createElement("text", {
+    x: pad.l + iw + 4,
+    y: Y(v) + 4,
+    fontSize: "10",
+    fill: col
+  }, k, " ", pyrShort(Math.round(v))))), candles ? cs.map(c => {
+    const up = c.c >= c.o;
+    const col = up ? 'var(--gain)' : 'var(--loss)';
+    return React.createElement("g", {
+      key: c.t
+    }, React.createElement("line", {
+      x1: X(c.t),
+      x2: X(c.t),
+      y1: Y(c.h),
+      y2: Y(c.l),
+      stroke: col,
+      strokeWidth: "1"
+    }), React.createElement("rect", {
+      x: X(c.t) - cw / 2,
+      width: cw,
+      y: Y(Math.max(c.o, c.c)),
+      height: Math.max(1, Math.abs(Y(c.o) - Y(c.c))),
+      fill: col
+    }));
+  }) : React.createElement("path", {
+    d: cs.map((c, i) => (i ? 'L' : 'M') + X(c.t).toFixed(1) + ' ' + Y(c.c).toFixed(1)).join(''),
+    fill: "none",
+    stroke: "var(--warn)",
+    strokeWidth: "1.3"
+  }), r && (r.pivHi || []).filter(p => p.t >= t0).map(p => React.createElement("path", {
+    key: 'h' + p.t,
+    d: 'M' + (X(p.t) - 3.5) + ' ' + (Y(p.v) - 9) + 'h7l-3.5 5z',
+    fill: "var(--loss)",
+    opacity: ".8"
+  })), r && (r.pivLo || []).filter(p => p.t >= t0).map(p => React.createElement("path", {
+    key: 'l' + p.t,
+    d: 'M' + (X(p.t) - 3.5) + ' ' + (Y(p.v) + 9) + 'h7l-3.5 -5z',
+    fill: "var(--gain)",
+    opacity: ".8"
+  })), React.createElement("line", {
+    x1: pad.l,
+    x2: pad.l + iw,
+    y1: Y(cs[cs.length - 1].c),
+    y2: Y(cs[cs.length - 1].c),
+    stroke: "var(--text-secondary)",
+    strokeDasharray: "2 3"
+  }), React.createElement("text", {
+    x: pad.l + iw + 4,
+    y: Y(cs[cs.length - 1].c) + 4,
+    fontSize: "10",
+    fill: "var(--text-primary)"
+  }, pyrShort(Math.round(cs[cs.length - 1].c))), ticks.map((t, i) => React.createElement("text", {
+    key: i,
+    x: X(t),
+    y: h - 5,
+    fontSize: "10",
+    fill: "var(--text-muted)",
+    textAnchor: i === 0 ? 'start' : i === 4 ? 'end' : 'middle'
+  }, new Date(t).toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'short'
+  })))));
+}
+const TF_LABEL = {
+  '1h': '1h',
+  '4h': '4h',
+  '1d': '1D',
+  '1w': '1W'
+};
+function MacroBox({
+  ap,
+  state,
+  update,
+  ui,
+  setUi
+}) {
+  const ctx = state.ctx || {};
+  const setCtx = patch => update(s => {
+    s.ctx = {
+      ...(s.ctx || {}),
+      ...patch
+    };
+  });
+  const PM = ap.A.Algo_Id_phase_macro;
+  const tf = ap.tf;
+  const r = ap.algoR;
+  const [lo, setLo] = useState(ctx.lo ? String(Math.round(ctx.lo)) : '');
+  const [hi, setHi] = useState(ctx.hi ? String(Math.round(ctx.hi)) : '');
+  const [learn, setLearn] = useState(false);
+  const cut = Date.now() - PM.lookbackDays * 86400e3;
+  const cs = (ap.M.c[tf] || []).filter(c => c.t >= cut);
+  const phase = ap.phase;
+  const chip = phase === 'inter' ? 'Inter range ' + (ap.interDir === 'up' ? '↑' : ap.interDir === 'down' ? '↓' : '') : phase === 'intra' ? 'Intra range' : '…';
+  const applyProp = t => {
+    const x = ap.ranges[t];
+    if (!x) return;
+    setLo(String(Math.round(x.lo)));
+    setHi(String(Math.round(x.hi)));
+    setCtx({
+      rangeKnown: true,
+      lo: x.lo,
+      hi: x.hi,
+      tf: t
+    });
+  };
+  const saveRange = () => {
+    const a = parseNum(lo),
+      b = parseNum(hi);
+    if (a > 0 && b > a) setCtx({
+      rangeKnown: true,
+      lo: a,
+      hi: b
+    });
+  };
+  const setMargin = v => update(s => {
+    s.algos = deepMerge(s.algos || {}, {
+      Algo_Id_phase_macro: {
+        securityMarginPct: v
+      }
+    });
+  });
+  const w = ap.work;
+  return React.createElement(Box, {
+    id: "macro",
+    title: "Contexte macro",
+    summary: React.createElement("span", {
+      className: 'chip ' + (phase === 'inter' ? 'warn' : 'ok')
+    }, chip),
+    ui: ui,
+    setUi: setUi
+  }, React.createElement("div", {
+    className: "mb-tf"
+  }, React.createElement(SegmentedControl, {
+    size: "sm",
+    options: PM.timeframes.map(t => ({
+      value: t,
+      label: TF_LABEL[t] || t
+    })),
+    value: tf,
+    onChange: t => setCtx({
+      tf: t
+    })
+  }), React.createElement("span", {
+    className: "muted"
+  }, "6 derniers mois")), React.createElement(MacroChart, {
+    cs: cs,
+    r: r,
+    work: w && ap.userRange ? w : r ? rangeWork(r.lo, r.hi, PM.securityMarginPct, ap.px) : null
+  }), r && React.createElement("div", {
+    className: "mb-avis"
+  }, React.createElement("b", null, "Avis de l\u2019algo (", TF_LABEL[tf], ") :"), " ", r.phase === 'inter' ? 'inter range ' + (r.dir === 'up' ? 'haussier' : 'baissier') + ' — sortie de ' + r.outPct.toFixed(1).replace('.', ',') + ' % ' + (r.dir === 'up' ? 'au-dessus de la résistance ' : 'sous le support ') + numFmt(r.dir === 'up' ? r.hi : r.lo, 0) + '.' : 'intra range ' + numFmt(r.lo, 0) + ' – ' + numFmt(r.hi, 0) + ' (' + r.widthPct.toFixed(1).replace('.', ',') + ' %)' + (r.sZone && r.rZone ? ', ' + r.rZone.touches + ' contacts en haut / ' + r.sZone.touches + ' en bas' : '') + ' depuis ' + Math.round(r.ageDays) + ' j' + (r.valid ? '' : ' (encore jeune ou approximatif)') + '.', ' ', "Tendance des sommets / creux : ", React.createElement("b", null, r.trend), r.trend !== 'latéral' ? ' (' + (r.trend === 'haussier' ? 'uptrend' : 'downtrend') + ' : creux et sommets ' + (r.trend === 'haussier' ? 'de plus en plus hauts' : 'de plus en plus bas') + ')' : '', "."), React.createElement("div", {
+    className: "q"
+  }, React.createElement("div", {
+    className: "q-t"
+  }, "1. Dans quelle phase macro sommes-nous ?"), React.createElement(SegmentedControl, {
+    size: "sm",
+    options: [{
+      value: 'auto',
+      label: 'Avis de l’algo'
+    }, {
+      value: 'intra',
+      label: 'Intra range'
+    }, {
+      value: 'inter',
+      label: 'Inter range'
+    }],
+    value: ctx.phase || 'auto',
+    onChange: v => setCtx({
+      phase: v === 'auto' ? null : v
+    })
+  }), React.createElement("button", {
+    type: "button",
+    className: "linkish",
+    onClick: () => setLearn(!learn)
+  }, learn ? 'Masquer l’explication' : 'Comprendre les deux phases'), learn && React.createElement("div", {
+    className: "peda"
+  }, React.createElement("p", null, React.createElement("b", null, "Range (intra range)."), " Pendant plusieurs semaines, le prix revient toucher plusieurs fois une m\xEAme zone haute et une m\xEAme zone basse. Ces zones sont des blocs d\u2019ordres : r\xE9sistance en haut, support en bas. Le range peut \xEAtre horizontal, ou en tendance (uptrend / downtrend) quand chaque contact se fait un peu plus haut ou un peu plus bas. On y surfe les oscillations entre les bords."), React.createElement("p", null, React.createElement("b", null, "Migration (inter range)."), " Le prix quitte violemment le range pour se hisser ou d\xE9gringoler vers un autre. C\u2019est contre-intuitif : alors que la peur paralyse la plupart des traders apr\xE8s un mouvement violent, c\u2019est justement l\xE0 qu\u2019il faut \xEAtre pr\xE9sent. Ces migrations sont presque toujours suivies d\u2019un rebond puis d\u2019oscillations de grande envergure, sur lesquelles on peut recapitaliser."))), phase === 'intra' && React.createElement("div", {
+    className: "q"
+  }, React.createElement("div", {
+    className: "q-t"
+  }, "2. La largeur du range est-elle identifi\xE9e ?"), React.createElement(SegmentedControl, {
+    size: "sm",
+    options: [{
+      value: 'yes',
+      label: 'Oui'
+    }, {
+      value: 'no',
+      label: 'Non'
+    }],
+    value: ctx.rangeKnown ? 'yes' : 'no',
+    onChange: v => setCtx({
+      rangeKnown: v === 'yes'
+    })
+  }), !ctx.rangeKnown && React.createElement("div", {
+    className: "props"
+  }, React.createElement("span", {
+    className: "muted"
+  }, "Propositions de l\u2019algo par unit\xE9 de temps :"), PM.timeframes.map(t => ap.ranges[t] && React.createElement("div", {
+    key: t,
+    className: "prop-row"
+  }, React.createElement("span", {
+    className: "prop-tf"
+  }, TF_LABEL[t]), React.createElement("span", {
+    className: "num"
+  }, numFmt(ap.ranges[t].lo, 0), " \u2013 ", numFmt(ap.ranges[t].hi, 0)), React.createElement("span", {
+    className: "muted"
+  }, ap.ranges[t].widthPct.toFixed(1).replace('.', ','), " %"), React.createElement(Button, {
+    size: "sm",
+    onClick: () => applyProp(t)
+  }, "Utiliser")))), ctx.rangeKnown && React.createElement("div", {
+    className: "rk"
+  }, React.createElement("div", {
+    className: "grid2"
+  }, React.createElement(Field, {
+    label: "Bas du range"
+  }, React.createElement(Input, {
+    numeric: true,
+    value: lo,
+    onChange: e => setLo(e.target.value),
+    onBlur: saveRange,
+    inputMode: "decimal"
+  })), React.createElement(Field, {
+    label: "Haut du range"
+  }, React.createElement(Input, {
+    numeric: true,
+    value: hi,
+    onChange: e => setHi(e.target.value),
+    onBlur: saveRange,
+    inputMode: "decimal"
+  }))), React.createElement("div", {
+    className: "prop-chips"
+  }, PM.timeframes.map(t => ap.ranges[t] && React.createElement("button", {
+    key: t,
+    type: "button",
+    className: "preset-chip",
+    onClick: () => applyProp(t)
+  }, "Proposition ", TF_LABEL[t]))), React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 'var(--space-2)',
+      alignItems: 'center',
+      flexWrap: 'wrap'
+    }
+  }, React.createElement("span", {
+    className: "muted"
+  }, "Marge de s\xE9curit\xE9"), [5, 10, 15, 20].map(v => React.createElement("button", {
+    key: v,
+    type: "button",
+    className: 'preset-chip' + (PM.securityMarginPct === v ? ' on' : ''),
+    onClick: () => setMargin(v)
+  }, v, " %"))), w && React.createElement("div", {
+    className: "rk-sum"
+  }, React.createElement("div", null, "Largeur du range : ", React.createElement("b", null, w.widthPct.toFixed(1).replace('.', ','), " %"), " \xB7 zone de travail ", React.createElement("b", null, numFmt(w.wlo, 0), " \u2013 ", numFmt(w.whi, 0)), ", soit ", React.createElement("b", null, w.workPct.toFixed(1).replace('.', ','), " %"), " finaux."), React.createElement(RangeLine, {
+    ap: ap
+  })))), phase === 'inter' && React.createElement("div", {
+    className: "q"
+  }, React.createElement("div", {
+    className: "q-t"
+  }, "2. Inter range ", ap.interDir === 'up' ? 'haussier' : ap.interDir === 'down' ? 'baissier' : '', " : que faire ?"), React.createElement("ul", {
+    className: "peda-list"
+  }, React.createElement("li", null, ap.interDir === 'down' ? 'Abandonne tes tentatives de long : le cours dégringole.' : 'Abandonne ta position short : le cours se hisse vers le haut.', " Le signe : on a quitt\xE9 le range de plus de ", PM.breakoutPct, " %."), React.createElement("li", null, "Id\xE9alement, tu \xE9tais d\xE9j\xE0 positionn\xE9 dans le range dans le sens de la migration attendue, en attendant les oscillations du bottom."), React.createElement("li", null, "Ne cherche pas \xE0 trader le ", ap.interDir === 'down' ? 'bottom' : 'top', " : tu te ferais liquider. Va dans le sens du mouvement jusqu\u2019\xE0 en voir la fin, c\u2019est-\xE0-dire le premier rebond violent."), React.createElement("li", null, "Coupe ta perte avant le dernier cran, puis passe dans la tendance oppos\xE9e au moindre sursaut de plus de ", PM.reboundPct, " %."), React.createElement("li", null, "Attends que le prix se stabilise et oscille de fa\xE7on significative autour d\u2019une fourchette de prix : c\u2019est le nouveau range.")), ap.rebound && React.createElement("div", {
+    className: 'chip ' + (ap.rebound.done ? 'ok' : 'warn')
+  }, ap.rebound.done ? 'Premier rebond violent détecté : ' + ap.rebound.back.toFixed(1).replace('.', ',') + ' % depuis l’extrême ' + numFmt(ap.rebound.extreme, 0) + ' → migration probablement terminée.' : 'Pas encore de rebond de ' + PM.reboundPct + ' % depuis l’extrême ' + numFmt(ap.rebound.extreme, 0) + ' (' + ap.rebound.back.toFixed(1).replace('.', ',') + ' %).')));
+}
+function NextMoveBox({
+  ap,
+  ui,
+  setUi
+}) {
+  const p = ap.prep;
+  const tone = p && p.state === 'exhaust' ? 'warn' : p && p.state === 'early' ? 'ok' : null;
+  return React.createElement(Box, {
+    id: "next",
+    title: "Prochain move",
+    summary: p && p.state && p.state !== 'none' && p.state !== 'wait' ? React.createElement("span", {
+      className: 'chip ' + (tone || '')
+    }, p.state === 'exhaust' ? 'Retournement' : p.state === 'early' ? 'Fermée trop tôt' : 'Transitoire') : null,
+    ui: ui,
+    setUi: setUi
+  }, !p || p.state === 'none' || p.state === 'wait' ? React.createElement("span", {
+    className: "muted"
+  }, p ? p.title : '—') : React.createElement(React.Fragment, null, React.createElement("div", {
+    className: "nm-last"
+  }, "Dernier move : ", React.createElement("b", null, p.side === 'long' ? 'Long' : 'Short', " ", p.d.coin), " ferm\xE9 le ", new Date(p.last.t).toLocaleString('fr-FR', {
+    dateStyle: 'short',
+    timeStyle: 'short'
+  }), " \xE0 ", numFmt(p.exitPx, 0), ' ', "(", p.last.net >= 0 ? '+' : MINUS, numFmt(Math.abs(p.last.net), 0), ")."), React.createElement("div", {
+    className: "nm-grid"
+  }, React.createElement("span", {
+    className: "muted"
+  }, "Depuis la cl\xF4ture"), React.createElement("span", {
+    className: "num"
+  }, pctTxt(p.move), " en ", p.hours, " h"), React.createElement("span", {
+    className: "muted"
+  }, "Bougie d\u2019exhaust 1h"), React.createElement("span", null, p.exh ? 'oui, le ' + new Date(p.exh.t).toLocaleString('fr-FR', {
+    dateStyle: 'short',
+    timeStyle: 'short'
+  }) : 'non'), React.createElement("span", {
+    className: "muted"
+  }, "Position dans la plage"), React.createElement("span", null, ap.work ? Math.round(ap.work.posW) + ' % de la zone de travail' : 'range non identifié')), React.createElement("div", {
+    className: 'nm-verdict ' + (tone || '')
+  }, React.createElement("b", null, p.title, "."), " ", p.text), React.createElement("div", {
+    className: "nm-action"
+  }, "\uD83D\uDC49 ", p.action), p.openPos && React.createElement("div", {
+    className: "muted"
+  }, "Une position est ouverte : cette analyse porte sur le move pr\xE9c\xE9dent.")));
+}
+function ConfluenceBox({
+  ap,
+  ui,
+  setUi
+}) {
+  const c = ap.conf;
+  const ref = c.go || c.lead;
+  const mark = it => {
+    if (it.kind === 'support') return it.vote === 'ok' ? ['✓', 'ok'] : it.vote === 'ko' ? ['✗', 'ko'] : ['–', ''];
+    if (!it.vote) return ['–', ''];
+    if (!ref) return ['•', ''];
+    return it.vote === ref ? ['✓', 'ok'] : ['✗', 'ko'];
+  };
+  return React.createElement(Box, {
+    id: "conf",
+    title: "Corr\xE9lation / confluence",
+    tone: c.go ? 'go' : null,
+    summary: c.go ? React.createElement("span", {
+      className: "chip go"
+    }, "GO ", c.go.toUpperCase()) : React.createElement("span", {
+      className: "chip"
+    }, c.nL, " long \xB7 ", c.nS, " short"),
+    ui: ui,
+    setUi: setUi
+  }, c.go && React.createElement("div", {
+    className: "go-banner"
+  }, "\uD83D\uDFE2 Tout est r\xE9uni pour un ", React.createElement("b", null, c.go), ". V\xE9rifie ton SL / TP de protection du cran avant d\u2019entrer."), !c.go && React.createElement("div", {
+    className: "muted"
+  }, c.lead ? 'Biais ' + c.lead + ' : ' + Math.max(c.nL, c.nS) + ' critère(s) pour, ' + Math.min(c.nL, c.nS) + ' contre. GO à partir de ' + ap.A.Algo_confluence.goMinDirectional + ' critères concordants sans opposition.' : 'Pas de biais net pour l’instant.'), React.createElement("div", {
+    className: "conf-list"
+  }, c.items.map(it => {
+    const [m, cl] = mark(it);
+    return React.createElement("div", {
+      key: it.id,
+      className: 'conf-it ' + cl
+    }, React.createElement("span", {
+      className: "conf-m"
+    }, m), React.createElement("span", {
+      className: "conf-txt"
+    }, React.createElement("b", null, it.label), it.kind === 'dir' && it.vote ? React.createElement("span", {
+      className: 'conf-v ' + it.vote
+    }, it.vote) : null, React.createElement("span", {
+      className: "muted"
+    }, it.detail)));
+  })));
+}
+const IFull = () => React.createElement("svg", {
+  width: "15",
+  height: "15",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("path", {
+  d: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  stroke: "currentColor",
+  strokeWidth: "1.8",
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+}));
+const IExitFull = () => React.createElement("svg", {
+  width: "15",
+  height: "15",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("path", {
+  d: "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5",
+  stroke: "currentColor",
+  strokeWidth: "1.8",
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+}));
+const IMin = () => React.createElement("svg", {
+  width: "15",
+  height: "15",
+  viewBox: "0 0 24 24",
+  fill: "none"
+}, React.createElement("path", {
+  d: "M5 12h14",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round"
+}));
+function MinBar({
+  label,
+  children,
+  onOpen
+}) {
+  return React.createElement("button", {
+    type: "button",
+    className: "minbar",
+    onClick: onOpen,
+    title: "Agrandir"
+  }, React.createElement("span", {
+    className: "lbl"
+  }, label), children, React.createElement("span", {
+    className: "minbar-go"
+  }, "Agrandir \u25BE"));
 }
 async function fetchBtcPrice() {
   try {
@@ -6669,7 +8824,7 @@ function Header({
   }, priceLoading ? 'Mise à jour…' : priceError ? 'BTC · erreur' : 'BTC · ' + relTime(btc.updatedAt))), React.createElement(IconButton, {
     label: "Rafra\xEEchir",
     onClick: onRefresh
-  }, React.createElement(IRefresh, null)), React.createElement("div", {
+  }, React.createElement(IRefresh, null)), React.createElement(NotifBell, null), React.createElement("div", {
     className: "menu-wrap",
     ref: wrap
   }, React.createElement(IconButton, {
@@ -6709,6 +8864,24 @@ function Header({
     checked: autoRefresh,
     onChange: onToggleAuto
   })), React.createElement("div", {
+    className: "menu-sep"
+  }), React.createElement("div", {
+    className: "menu-label"
+  }, "Analyse"), React.createElement("button", {
+    className: "menu-item",
+    onClick: () => {
+      setOpen(false);
+      openAlgos();
+    }
+  }, React.createElement("span", null, "Param\xE8tres des algos"), React.createElement("span", {
+    className: "meta"
+  }, "algos_apercu")), React.createElement("button", {
+    className: "menu-item",
+    onClick: () => {
+      setOpen(false);
+      openNotifs();
+    }
+  }, React.createElement("span", null, "Notifications")), React.createElement("div", {
     className: "menu-sep"
   }), React.createElement("div", {
     className: "menu-label"
@@ -7316,9 +9489,9 @@ function ChartCanvas({
   const axisUp = () => {
     axisRef.current = null;
   };
-  const onUp = e => e.pointerType === 'touch' ? onLeave() : endDrag();
+  const onUp = e => e.pointerType === 'touch' && !dragRef.current ? onLeave() : endDrag();
   const onDown = e => {
-    if (e.pointerType === 'touch') {
+    if (e.pointerType === 'touch' && !(zoomable && (win || yWin))) {
       onMove(e);
       return;
     }
@@ -7390,7 +9563,7 @@ function ChartCanvas({
     style: {
       display: 'block',
       overflow: 'visible',
-      touchAction: 'pan-y'
+      touchAction: zoomable && (win || yWin) ? 'none' : 'pan-y'
     },
     className: zoomable ? 'zoomable' + (win ? ' zoomed' : '') + (dragging ? ' grabbing' : '') : '',
     onPointerMove: onMove,
@@ -7692,7 +9865,8 @@ function EvoChart({
   toggleSeries,
   onBackfill,
   backfilling,
-  priceHistory
+  priceHistory,
+  onMin = null
 }) {
   const bodyRef = useRef(null);
   const {
@@ -7704,6 +9878,65 @@ function EvoChart({
   const unit = settings.chartUnit;
   const range = settings.range;
   const [win, setWin] = useState(null);
+  const [fs, setFs] = useState(false);
+  const [ratio, setRatio] = useLocalPref('bwe3.fs.ratio', 0.45);
+  const splitRef = useRef(null);
+  const {
+    h: splitH
+  } = useSize(splitRef);
+  const fsApi = useRef(false);
+  const toggleFs = () => {
+    const on = !fs;
+    setFs(on);
+    const el = document.documentElement;
+    try {
+      if (on && el.requestFullscreen && !/iPhone|iPod/.test(navigator.userAgent)) {
+        el.requestFullscreen().then(() => {
+          fsApi.current = true;
+        }).catch(() => {});
+      }
+      if (!on && fsApi.current && document.fullscreenElement) {
+        document.exitFullscreen();
+        fsApi.current = false;
+      }
+    } catch (e) {}
+  };
+  useEffect(() => {
+    if (!fs) return;
+    const k = e => {
+      if (e.key === 'Escape') setFs(false);
+    };
+    const f = () => {
+      if (fsApi.current && !document.fullscreenElement) {
+        fsApi.current = false;
+        setFs(false);
+      }
+    };
+    window.addEventListener('keydown', k);
+    document.addEventListener('fullscreenchange', f);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', k);
+      document.removeEventListener('fullscreenchange', f);
+      document.body.style.overflow = '';
+    };
+  }, [fs]);
+  const divDrag = useRef(null);
+  const onDivDown = e => {
+    e.preventDefault();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch (er) {}
+    divDrag.current = splitRef.current ? splitRef.current.getBoundingClientRect() : null;
+  };
+  const onDivMove = e => {
+    const r = divDrag.current;
+    if (!r) return;
+    setRatio(Math.max(0.12, Math.min(0.85, (e.clientY - r.top) / r.height)));
+  };
+  const onDivUp = () => {
+    divDrag.current = null;
+  };
   useEffect(() => setWin(null), [unit, range]);
   const data = useMemo(() => {
     if (rangeDays[range] === Infinity) return history;
@@ -7745,7 +9978,7 @@ function EvoChart({
   const tsArr = useMemo(() => data.map(s => new Date(s.date + 'T12:00:00').getTime()), [data]);
   const hasData = data.length >= 2 && series.length > 0;
   return React.createElement("div", {
-    className: "panel"
+    className: 'panel' + (fs ? ' evo-fs' : '')
   }, React.createElement("div", {
     className: "panel-head"
   }, React.createElement("div", {
@@ -7760,7 +9993,20 @@ function EvoChart({
     options: RANGES,
     value: range,
     onChange: setRange
-  }))), hasData && React.createElement(BtcStrip, {
+  }), React.createElement("span", {
+    className: "evo-tools"
+  }, React.createElement(IconButton, {
+    size: "sm",
+    label: fs ? 'Quitter le plein écran' : 'Plein écran : BTC en haut, évolution en bas',
+    onClick: toggleFs
+  }, fs ? React.createElement(IExitFull, null) : React.createElement(IFull, null)), onMin && !fs && React.createElement(IconButton, {
+    size: "sm",
+    label: "R\xE9duire le graphe",
+    onClick: onMin
+  }, React.createElement(IMin, null))))), React.createElement("div", {
+    className: fs ? 'fs-split' : 'evo-stack',
+    ref: splitRef
+  }, hasData && React.createElement(BtcStrip, {
     ts: tsArr,
     labels: labels,
     win: win,
@@ -7768,8 +10014,18 @@ function EvoChart({
     hover: hover,
     setHover: setHover,
     setHoverX: setHoverX,
-    priceHistory: priceHistory
-  }), React.createElement("div", {
+    priceHistory: priceHistory,
+    fixedHeight: fs && splitH ? Math.max(90, Math.round(splitH * ratio) - 40) : null
+  }), fs && hasData && React.createElement("div", {
+    className: "fs-div",
+    role: "separator",
+    "aria-label": "R\xE9partir la hauteur BTC / \xE9volution",
+    title: "Glisser pour r\xE9partir la hauteur",
+    onPointerDown: onDivDown,
+    onPointerMove: onDivMove,
+    onPointerUp: onDivUp,
+    onPointerCancel: onDivUp
+  }, React.createElement("span", null)), React.createElement("div", {
     className: "chart-body",
     ref: bodyRef
   }, React.createElement(ChartCanvas, {
@@ -7844,7 +10100,7 @@ function EvoChart({
     }), se.name), React.createElement("span", {
       className: "v"
     }, pct ? (val >= 0 ? '+' : MINUS) + Math.abs(val).toFixed(2) + '%' : numFmtSigned(val, 0)));
-  }))), React.createElement("div", {
+  })))), React.createElement("div", {
     className: "chips"
   }, React.createElement(SeriesChip, {
     label: "Total",
@@ -14059,7 +16315,7 @@ const PYRAMID = [{
   ratio: '0,033',
   medal: '🥉',
   color: '#C8823F',
-  levels: [[10, '🦪'], [19], [38, '🦐'], [74], [143, '🦀'], [279]]
+  levels: [[10, '🦪'], [19, '🐚'], [38, '🦐'], [74, '🪼'], [143, '🦀'], [279, '🐢']]
 }, {
   name: '2ème encart',
   lev: 20,
@@ -14067,7 +16323,7 @@ const PYRAMID = [{
   ratio: '0,05',
   medal: '🥈',
   color: '#AEB8C6',
-  levels: [[543], [1056, '🦞'], [2054], [3996, '🐟️'], [7775], [15129, '🐙']]
+  levels: [[543, '🦭'], [1056, '🦞'], [2054, '🐠'], [3996, '🐟️'], [7775, '🐡'], [15129, '🐙']]
 }, {
   name: '3ème encart',
   lev: 10,
@@ -14075,7 +16331,7 @@ const PYRAMID = [{
   ratio: '0,099',
   medal: '🥇',
   color: '#E2B33C',
-  levels: [[29435], [57272], [111433, '🐬'], [216813], [421850, '🦈'], [820787]]
+  levels: [[29435, '🦦'], [57272, '🐊'], [111433, '🐬'], [216813, '🦑'], [421850, '🦈'], [820787, '🐳']]
 }, {
   name: '4ème encart',
   lev: 5,
@@ -14126,6 +16382,7 @@ function closedMoves(accounts, state) {
         if (r.walletId !== a.id || r.t1 == null || r.orphan || !r.cap || !r.cap.exit || r.cap.exit.net == null) continue;
         out.push({
           key: r.key,
+          rec: r,
           t: r.t1,
           net: r.cap.exit.net,
           acc: a,
@@ -14137,6 +16394,7 @@ function closedMoves(accounts, state) {
         if (p.status !== 'closed') continue;
         out.push({
           key: p.id,
+          pos: p,
           t: new Date(p.closedAt).getTime(),
           net: posPnl(p, p.exitPrice) - (p.openFee || 0) - (p.closeFee || 0),
           acc: a,
@@ -14184,7 +16442,8 @@ function ThreadLine({
 function PyramidGauge({
   value,
   moves = [],
-  onOpen
+  onOpen,
+  hidden = false
 }) {
   const pos = pyramidPos(value);
   const shown = moves.slice(-PYR_THREAD_MAX);
@@ -14238,12 +16497,13 @@ function PyramidGauge({
       className: "pg-tick"
     }), React.createElement("span", {
       className: "pg-val"
-    }, pyrShort(l.at)))))));
+    }, hidden ? '•••' : pyrShort(l.at)))))));
   })));
 }
 function PyramidLine({
   value,
-  onOpen
+  onOpen,
+  hidden = false
 }) {
   const pos = pyramidPos(value);
   const cur = pos.reached > 0 ? PYR_LEVELS[pos.reached - 1] : null;
@@ -14258,7 +16518,7 @@ function PyramidLine({
     className: "pg-line-lv"
   }, cur ? 'Niveau ' + cur.n : 'Niveau 0', emo ? ' ' + emo : ''), pos.next ? React.createElement("span", {
     className: "muted"
-  }, "\u2192 ", pyrFull(pos.next.at), " \xB7 ", Math.round(pos.progress * 100), " %") : React.createElement("span", {
+  }, "\u2192 ", hidden ? 'niveau ' + pos.next.n : pyrFull(pos.next.at), " \xB7 ", Math.round(pos.progress * 100), " %") : React.createElement("span", {
     className: "muted"
   }, "sommet atteint"));
 }
@@ -14290,10 +16550,13 @@ function PyramidModal({
   onClose,
   accounts = [],
   th = null,
-  setUi
+  setUi,
+  ui,
+  prot,
+  trades,
+  sidePct
 }) {
   useEsc(onClose);
-  const pos = pyramidPos(value);
   return React.createElement(Modal, {
     open: true,
     title: "Pyramide des gains",
@@ -14303,58 +16566,17 @@ function PyramidModal({
       variant: "primary",
       onClick: onClose
     }, "Fermer")
-  }, React.createElement("div", {
-    className: "stack",
-    style: {
-      gap: 'var(--space-3)'
-    }
-  }, React.createElement("div", {
-    className: "pg-sum"
-  }, React.createElement("span", {
-    className: "muted"
-  }, "Valeur totale"), hidden ? React.createElement("span", {
-    className: "masked"
-  }, "\u2022\u2022\u2022\u2022\u2022\u2022") : React.createElement(MoneyValue, {
+  }, React.createElement(LevelLadder, {
     value: value,
-    size: "lg"
-  }), React.createElement("span", {
-    className: "muted"
-  }, pos.next ? 'Niveau ' + pos.reached + ' · prochain palier ' + pyrFull(pos.next.at) + ' (' + Math.round(pos.progress * 100) + ' % du doublement)' : 'Niveau ' + PYR_N + ' · sommet atteint')), th && setUi && React.createElement(ThreadCfg, {
+    hidden: hidden,
     accounts: accounts,
     th: th,
-    setUi: setUi
-  }), PYRAMID.map((t, ti) => React.createElement("div", {
-    key: ti,
-    className: "pg-block",
-    style: {
-      '--tier': t.color
-    }
-  }, React.createElement("div", {
-    className: "pg-block-head"
-  }, React.createElement("span", null, t.medal, " ", t.name), React.createElement("span", {
-    className: "muted"
-  }, "x", t.lev, " \xB7 ", t.pct, " (", t.ratio, ")")), PYR_LEVELS.slice(ti * 6, ti * 6 + 6).map(l => {
-    const hit = pos.reached >= l.n,
-      isNext = pos.next && pos.next.n === l.n;
-    return React.createElement("div", {
-      key: l.n,
-      className: 'pg-trow' + (hit ? ' hit' : '') + (isNext ? ' next' : '') + (pos.reached === l.n ? ' cur' : '')
-    }, React.createElement("span", {
-      className: "pg-tn num"
-    }, l.n), React.createElement("span", {
-      className: "pg-tv num"
-    }, pyrFull(l.at)), React.createElement("span", {
-      className: "pg-te"
-    }, l.emoji || ''), React.createElement("span", {
-      className: "pg-ts"
-    }, hit ? '✓' : isNext ? React.createElement("span", {
-      className: "pg-prog"
-    }, React.createElement("span", {
-      style: {
-        width: pos.progress * 100 + '%'
-      }
-    })) : ''));
-  })))));
+    setUi: setUi,
+    ui: ui,
+    prot: prot,
+    trades: trades,
+    sidePct: sidePct
+  }));
 }
 const IEye = () => React.createElement("svg", {
   width: "15",
@@ -14518,7 +16740,8 @@ const pctGap = (value, pos) => pos.next && value > 0 ? (pos.next.at / value - 1)
 const fmtPct1 = x => x.toFixed(x < 10 ? 1 : 0).replace('.', ',');
 function LevelProgress({
   value,
-  onOpen
+  onOpen,
+  hidden = false
 }) {
   const pos = pyramidPos(value);
   const tier = pos.next ? PYRAMID[pos.next.tier] : PYRAMID[PYRAMID.length - 1];
@@ -14539,7 +16762,7 @@ function LevelProgress({
     className: "m-lvl-n"
   }, "Niveau ", pos.reached), React.createElement("span", {
     className: "muted"
-  }, pos.next ? 'prochain : ' + pyrFull(pos.next.at) : 'sommet atteint')), React.createElement("span", {
+  }, pos.next ? hidden ? 'prochain niveau ' + pos.next.n : 'prochain : ' + pyrFull(pos.next.at) : 'sommet atteint')), React.createElement("span", {
     className: "m-lvl-bar"
   }, React.createElement("span", {
     style: {
@@ -14588,18 +16811,43 @@ function LevelLadder({
   hidden,
   accounts,
   th,
-  setUi
+  setUi,
+  ui = {},
+  prot = null,
+  trades = {},
+  sidePct = 3,
+  scrollToCur = true
 }) {
   const pos = pyramidPos(value);
   const curRef = useRef(null);
+  const [open, setOpen] = useState(() => ({
+    [Math.min(PYR_N, pos.reached + 1)]: true
+  }));
+  const [tm, setTm] = useState(null);
   useEffect(() => {
     const el = curRef.current;
-    if (el) setTimeout(() => el.scrollIntoView({
+    if (el && scrollToCur) setTimeout(() => el.scrollIntoView({
       block: 'center',
       behavior: 'auto'
     }), 60);
   }, []);
   const gap = pctGap(value, pos);
+  const hideLv = hidden || !!ui.hideLevels;
+  const val = v => hideLv ? '•••' : pyrFull(v);
+  const side = v => hideLv ? '' : numFmt(v * sidePct / 100, v * sidePct / 100 < 100 ? 1 : 0);
+  const protTxt = !prot ? null : !prot.pos ? {
+    cl: 'na',
+    t: 'Aucune position ouverte : rien à protéger.'
+  } : prot.slOk ? {
+    cl: 'ok',
+    t: '🛡 SL en place : cran protégé (stop à ' + numFmt(prot.pos.sl, 0) + ').'
+  } : prot.pos.sl != null ? {
+    cl: 'ko',
+    t: '⚠ SL trop loin (' + numFmt(prot.pos.sl, 0) + ') : il ne protège pas le cran. Place-le à ' + numFmt(prot.slPx, 0) + '.'
+  } : {
+    cl: 'ko',
+    t: '⚠ Pas de SL : cran non protégé. Place-le à ' + (prot.slPx ? numFmt(prot.slPx, 0) : '—') + '.'
+  };
   return React.createElement("div", {
     className: "m-ladder-page"
   }, React.createElement("section", {
@@ -14619,7 +16867,14 @@ function LevelLadder({
     size: "md"
   }), React.createElement("span", {
     className: "muted"
-  }, pos.next ? 'Encore +' + (gap != null ? fmtPct1(gap) : '—') + ' % pour le niveau ' + pos.next.n + ' (' + pyrFull(pos.next.at) + ')' : 'Sommet de la pyramide atteint'))), React.createElement(ThreadCfg, {
+  }, pos.next ? 'Encore +' + (gap != null ? fmtPct1(gap) : '—') + ' % pour le niveau ' + pos.next.n + (hideLv ? '' : ' (' + pyrFull(pos.next.at) + ')') : 'Sommet de la pyramide atteint')), setUi && React.createElement(IconButton, {
+    size: "sm",
+    label: ui.hideLevels ? 'Afficher les paliers' : 'Masquer les paliers',
+    active: !!ui.hideLevels,
+    onClick: () => setUi({
+      hideLevels: !ui.hideLevels
+    })
+  }, ui.hideLevels ? React.createElement(IEyeOff, null) : React.createElement(IEye, null))), th && setUi && React.createElement(ThreadCfg, {
     accounts: accounts,
     th: th,
     setUi: setUi
@@ -14646,10 +16901,19 @@ function LevelLadder({
       const hit = pos.reached >= l.n,
         cur = pos.reached === l.n,
         nx = pos.next && pos.next.n === l.n;
-      return React.createElement("div", {
-        key: l.n,
+      const tr = trades[l.n] || [];
+      const isOpen = !!open[l.n] && tr.length > 0;
+      return React.createElement(React.Fragment, {
+        key: l.n
+      }, React.createElement("div", {
         ref: cur || pos.reached === 0 && l.n === 1 ? curRef : null,
-        className: 'm-step' + (hit ? ' hit' : '') + (cur ? ' cur' : '') + (nx ? ' next' : '')
+        className: 'm-step' + (hit ? ' hit' : '') + (cur ? ' cur' : '') + (nx ? ' next' : '') + (tr.length ? ' has-tr' : ''),
+        role: tr.length ? 'button' : undefined,
+        tabIndex: tr.length ? 0 : undefined,
+        onClick: () => tr.length && setOpen(o => ({
+          ...o,
+          [l.n]: !o[l.n]
+        }))
       }, React.createElement("span", {
         className: "m-rail"
       }, React.createElement("span", {
@@ -14660,7 +16924,9 @@ function LevelLadder({
         className: "m-step-main"
       }, React.createElement("span", {
         className: "m-step-val num"
-      }, pyrFull(l.at)), cur && React.createElement("span", {
+      }, val(l.at), !hideLv && React.createElement("small", {
+        className: "m-side"
+      }, sidePct, " % : ", side(l.at))), cur && React.createElement("span", {
         className: "m-here"
       }, "Tu es ici"), nx && React.createElement("span", {
         className: "m-step-prog"
@@ -14668,11 +16934,31 @@ function LevelLadder({
         style: {
           width: pos.progress * 100 + '%'
         }
-      }))), React.createElement("span", {
+      })), cur && protTxt && React.createElement("span", {
+        className: 'm-prot ' + protTxt.cl
+      }, protTxt.t), tr.length > 0 && React.createElement("span", {
+        className: "m-trn"
+      }, tr.length, " trade", tr.length > 1 ? 's' : '', " ", isOpen ? '▾' : '▸')), React.createElement("span", {
         className: "m-step-st"
-      }, hit ? '✓' : nx ? Math.round(pos.progress * 100) + ' %' : '🔒'));
+      }, hit ? '✓' : nx ? Math.round(pos.progress * 100) + ' %' : '🔒')), isOpen && React.createElement("div", {
+        className: "m-trades"
+      }, tr.map(m => React.createElement("button", {
+        key: m.num,
+        type: "button",
+        className: 'm-tr ' + (m.net >= 0 ? 'win' : 'loss'),
+        onClick: () => setTm(m)
+      }, React.createElement("span", {
+        className: "m-tr-n"
+      }, m.num), React.createElement("span", {
+        className: "m-tr-l"
+      }, m.label, " \xB7 ", new Date(m.t).toLocaleDateString('fr-FR')), React.createElement("span", {
+        className: "m-tr-v num"
+      }, (m.net >= 0 ? '+' : MINUS) + numFmt(Math.abs(m.net), 0))))));
     }));
-  })));
+  })), tm && React.createElement(TradeModal, {
+    m: tm,
+    onClose: () => setTm(null)
+  }));
 }
 const ITabHome = () => React.createElement("svg", {
   width: "22",
@@ -14775,7 +17061,7 @@ const ITabFull = () => React.createElement("svg", {
   stroke: "currentColor",
   strokeWidth: "1.7"
 }));
-const M_TABS = [['home', 'Aperçu', ITabHome], ['pyr', 'Pyramide', ITabPyr], ['pos', 'Positions', ITabPos], ['wal', 'Wallets', ITabWal], ['full', 'Complet', ITabFull]];
+const M_TABS = [['home', 'Aperçu', ITabHome], ['pyr', 'Pyramide', ITabPyr], ['pf', 'Portefeuille', ITabWal], ['full', 'Complet', ITabFull]];
 function MobileTabBar({
   tab,
   onTab,
@@ -14820,7 +17106,8 @@ function SimpleChart({
   valSl,
   small = false,
   blur = false,
-  tools = null
+  tools = null,
+  pct = false
 }) {
   const bodyRef = useRef(null);
   const {
@@ -14834,35 +17121,40 @@ function SimpleChart({
     const cut = todayStr(new Date(Date.now() - rangeDays[range] * 86400000));
     return history.filter(s => s.date >= cut);
   }, [history, range]);
+  const vals = useMemo(() => data.map(s => pct ? gainsPct(s.equity, s.netDeposits) : s.equity), [data, pct]);
   const series = useMemo(() => [{
     key: 'total',
     name: 'Total',
     stroke: 'var(--text-primary)',
     chipColor: 'var(--text-primary)',
     dash: false,
-    data: data.map(s => s.equity)
-  }], [data]);
+    data: vals
+  }], [vals]);
   const labels = useMemo(() => data.map(s => fmtDateShort(s.date)), [data]);
+  const lastNd = data.length ? data[data.length - 1].netDeposits : null;
+  const conv = v => v == null ? null : pct ? gainsPct(v, lastNd) : v;
   const hlines = [valTp != null && {
-    value: valTp,
+    value: conv(valTp),
     label: 'TP',
     color: 'var(--gain)'
   }, valSl != null && {
-    value: valSl,
+    value: conv(valSl),
     label: 'SL',
     color: 'var(--loss)'
-  }].filter(Boolean);
+  }].filter(x => x && x.value != null);
   const hasData = data.length >= 2;
+  const fmtV = v => pct ? (v >= 0 ? '+' : MINUS) + Math.abs(v).toFixed(2).replace('.', ',') + ' %' : numFmtSigned(v, 0);
   return React.createElement("div", {
     className: "simple-chart"
   }, React.createElement("div", {
     className: 'chart-body simple-chart-body' + (small ? ' small' : '') + (blur ? ' blurred' : ''),
     ref: bodyRef
   }, React.createElement(ChartCanvas, {
-    key: range,
+    key: range + (pct ? 'p' : 'u'),
     series: series,
     labels: labels,
-    unit: "usdc",
+    unit: pct ? 'pct' : 'usdc',
+    pctDirect: pct,
     w: w,
     h: h,
     hover: blur ? null : hover,
@@ -14876,7 +17168,7 @@ function SimpleChart({
       fontSize: 'var(--text-sm)',
       maxWidth: 280
     }
-  }, "Pas encore d\u2019historique sur cette p\xE9riode.")), !blur && hasData && hover != null && data[hover] && React.createElement("div", {
+  }, "Pas encore d\u2019historique sur cette p\xE9riode.")), !blur && hasData && hover != null && data[hover] && vals[hover] != null && React.createElement("div", {
     className: "chart-tip",
     style: {
       left: Math.min(Math.max(0, (hoverX || 0) * 100), 62) + '%',
@@ -14890,7 +17182,7 @@ function SimpleChart({
     className: "k"
   }, "Total"), React.createElement("span", {
     className: "v"
-  }, numFmtSigned(data[hover].equity, 0))))), React.createElement("div", {
+  }, fmtV(vals[hover]))))), React.createElement("div", {
     className: "simple-chart-foot"
   }, React.createElement(SegmentedControl, {
     size: "sm",
@@ -14903,6 +17195,7 @@ function SimpleView({
   ui,
   setUi,
   state,
+  update,
   agg,
   today,
   price,
@@ -14919,12 +17212,14 @@ function SimpleView({
   const now = useNow(5000);
   const phone = useMedia('(max-width: 640px)');
   const [pyrOpen, setPyrOpen] = useState(false);
+  const ap = useApercu(state, ui, agg, price);
+  const th = ap.th,
+    moves = th.moves;
   const fc = useMemo(() => computeForecast(accounts, price), [accounts, price]);
   const valTp = fc.hasOpen && fc.anyTp ? agg.equity - (agg.latent + agg.t0Latent) + fc.upPnl : null;
   const valSl = fc.hasOpen ? agg.equity - (agg.latent + agg.t0Latent) + fc.downPnl : null;
   const rows = useMemo(() => simplePositions(accounts, price), [accounts, price]);
-  const th = useMemo(() => threadMoves(accounts, state, ui), [accounts, state.journal, ui.threadAcc, ui.threadStart]);
-  const moves = th.moves;
+  const trades = useMemo(() => levelTrades(th, agg.equity - agg.latent), [th, Math.round(agg.equity - agg.latent)]);
   const stamps = [btcAt];
   for (const a of accounts) if (a.source === 'hyperliquid') stamps.push((a.hl || {}).lastSync);
   const times = stamps.filter(Boolean).map(t => new Date(t).getTime());
@@ -14932,6 +17227,8 @@ function SimpleView({
   const hlErr = accounts.some(a => a.source === 'hyperliquid' && (a.hl || {}).error);
   const age = oldest != null ? now - oldest : null;
   const hideTotal = !!ui.hideTotal;
+  const hideLv = hideTotal || !!ui.hideLevels;
+  const pctMode = !!ui.apPct;
   const chartMode = ui.chartMode === 'small' || ui.chartMode === 'hidden' ? ui.chartMode : 'full';
   const blur = !!ui.chartBlur;
   if (!accounts.length) return React.createElement("div", {
@@ -14942,6 +17239,9 @@ function SimpleView({
     className: "simple-switch",
     onClick: onFull
   }, "Vue compl\xE8te \u203A"));
+  const openPyr = () => phone ? setUi({
+    mTab: 'pyr'
+  }) : setPyrOpen(true);
   const tools = React.createElement("span", {
     className: "simple-chart-tools"
   }, React.createElement(IconButton, {
@@ -14964,7 +17264,14 @@ function SimpleView({
       chartMode: 'hidden'
     })
   }, React.createElement(IEyeOff, null)));
-  const openPyr = () => setPyrOpen(true);
+  const pctOf = (a, b) => b ? a / Math.abs(b) * 100 : 0;
+  const totPct = gainsPct(agg.equity, agg.base != null ? agg.base : agg.netDeposits);
+  const PctV = ({
+    v,
+    big
+  }) => React.createElement("span", {
+    className: 'pctv' + (big ? ' big' : '') + (v > 0 ? ' up' : v < 0 ? ' dn' : '')
+  }, v == null ? '—' : pctTxt(v, big ? 2 : 2));
   const hero = React.createElement("section", {
     className: "simple-card"
   }, React.createElement("div", {
@@ -14973,14 +17280,25 @@ function SimpleView({
     className: "simple-top-l"
   }, React.createElement("span", {
     className: "muted"
-  }, "Valeur totale"), React.createElement(IconButton, {
+  }, pctMode ? 'Performance' : 'Valeur totale'), React.createElement(IconButton, {
     size: "sm",
-    label: hideTotal ? 'Afficher le montant' : 'Masquer le montant',
+    label: hideTotal ? 'Afficher les montants' : 'Masquer les montants',
     active: hideTotal,
     onClick: () => setUi({
       hideTotal: !hideTotal
     })
-  }, hideTotal ? React.createElement(IEyeOff, null) : React.createElement(IEye, null))), React.createElement("span", {
+  }, hideTotal ? React.createElement(IEyeOff, null) : React.createElement(IEye, null)), React.createElement("button", {
+    type: "button",
+    className: 'unit-sw' + (pctMode ? ' on' : ''),
+    onClick: () => setUi({
+      apPct: !pctMode
+    }),
+    title: "Basculer USDC / %"
+  }, React.createElement("span", {
+    className: pctMode ? '' : 'on'
+  }, "USDC"), React.createElement("span", {
+    className: pctMode ? 'on' : ''
+  }, "%"))), React.createElement("span", {
     className: "simple-fresh"
   }, React.createElement("span", {
     className: "muted simple-age",
@@ -14992,7 +17310,10 @@ function SimpleView({
     size: "sm",
     label: "Actualiser",
     onClick: onRefresh
-  }, React.createElement(IRefresh, null)))), hideTotal ? React.createElement("span", {
+  }, React.createElement(IRefresh, null)))), pctMode ? React.createElement(PctV, {
+    v: totPct,
+    big: true
+  }) : hideTotal ? React.createElement("span", {
     className: "masked masked-xl"
   }, "\u2022\u2022\u2022\u2022\u2022\u2022 ", React.createElement("small", null, "USDC")) : React.createElement(MoneyValue, {
     value: agg.equity,
@@ -15002,7 +17323,9 @@ function SimpleView({
     className: "simple-gains"
   }, React.createElement("span", null, React.createElement("span", {
     className: "muted"
-  }, "Latent "), React.createElement(MoneyValue, {
+  }, "Latent "), pctMode ? React.createElement(PctV, {
+    v: pctOf(agg.latent, agg.equity)
+  }) : React.createElement(MoneyValue, {
     value: agg.latent,
     size: "sm",
     signed: true,
@@ -15010,7 +17333,9 @@ function SimpleView({
     showCurrency: false
   })), React.createElement("span", null, React.createElement("span", {
     className: "muted"
-  }, "Aujourd\u2019hui "), React.createElement(MoneyValue, {
+  }, "Aujourd\u2019hui "), pctMode ? React.createElement(PctV, {
+    v: pctOf(today.latent, agg.equity - today.latent)
+  }) : React.createElement(MoneyValue, {
     value: today.latent,
     size: "sm",
     signed: true,
@@ -15018,11 +17343,11 @@ function SimpleView({
     showCurrency: false
   }))), phone ? React.createElement(LevelProgress, {
     value: agg.equity,
-    onOpen: () => setUi({
-      mTab: 'pyr'
-    })
+    hidden: hideLv,
+    onOpen: openPyr
   }) : React.createElement(React.Fragment, null, React.createElement(PyramidLine, {
     value: agg.equity,
+    hidden: hideLv,
     onOpen: openPyr
   }), React.createElement(ThreadLine, {
     th: th,
@@ -15030,7 +17355,12 @@ function SimpleView({
   }), React.createElement(MoveMsg, {
     value: agg.equity,
     moves: moves
-  })));
+  })), React.createElement(RangeLine, {
+    ap: ap
+  }), React.createElement(ProtectCard, {
+    ap: ap,
+    hidden: hideLv
+  }));
   const chartCard = React.createElement("section", {
     className: "simple-card"
   }, chartMode === 'hidden' ? React.createElement("div", {
@@ -15050,7 +17380,8 @@ function SimpleView({
     valSl: valSl,
     small: chartMode === 'small',
     blur: blur,
-    tools: tools
+    tools: tools,
+    pct: pctMode
   }));
   const posCard = React.createElement("section", {
     className: "simple-card"
@@ -15085,16 +17416,38 @@ function SimpleView({
     mids: mids,
     hideTotal: hideTotal
   }));
-  const modal = pyrOpen && React.createElement(PyramidModal, {
+  const boxes = React.createElement(React.Fragment, null, React.createElement(MacroBox, {
+    ap: ap,
+    state: state,
+    update: update,
+    ui: ui,
+    setUi: setUi
+  }), React.createElement(NextMoveBox, {
+    ap: ap,
+    ui: ui,
+    setUi: setUi
+  }), React.createElement(ConfluenceBox, {
+    ap: ap,
+    ui: ui,
+    setUi: setUi
+  }));
+  const ladderProps = {
     value: agg.equity,
     hidden: hideTotal,
-    accounts: accounts,
-    th: th,
-    setUi: setUi,
+    accounts,
+    th,
+    setUi,
+    ui,
+    prot: ap.prot,
+    trades,
+    sidePct: ap.A.Pyramide.sidePct
+  };
+  const modal = pyrOpen && React.createElement(PyramidModal, _extends({}, ladderProps, {
     onClose: () => setPyrOpen(false)
-  });
+  }));
   if (phone) {
-    const tab = ['home', 'pyr', 'pos', 'wal'].includes(ui.mTab) ? ui.mTab : 'home';
+    const t0 = ui.mTab === 'pos' || ui.mTab === 'wal' ? 'pf' : ui.mTab;
+    const tab = ['home', 'pyr', 'pf'].includes(t0) ? t0 : 'home';
     return React.createElement("div", {
       className: "m-simple",
       key: tab
@@ -15104,13 +17457,7 @@ function SimpleView({
       onOpen: () => setUi({
         mTab: 'pyr'
       })
-    }), chartCard), tab === 'pyr' && React.createElement(LevelLadder, {
-      value: agg.equity,
-      hidden: hideTotal,
-      accounts: accounts,
-      th: th,
-      setUi: setUi
-    }), tab === 'pos' && posCard, tab === 'wal' && walCard, modal);
+    }), boxes, chartCard), tab === 'pyr' && React.createElement(LevelLadder, ladderProps), tab === 'pf' && React.createElement(React.Fragment, null, posCard, walCard));
   }
   return React.createElement("div", {
     className: "simple-outer"
@@ -15119,10 +17466,11 @@ function SimpleView({
   }, React.createElement(PyramidGauge, {
     value: agg.equity,
     moves: moves,
-    onOpen: openPyr
+    onOpen: openPyr,
+    hidden: hideLv
   }), React.createElement("div", {
     className: "simple"
-  }, hero, chartCard, posCard, walCard)), React.createElement("button", {
+  }, hero, boxes, chartCard, posCard, walCard)), React.createElement("button", {
     className: "simple-switch",
     onClick: onFull
   }, "Vue compl\xE8te \u203A"), modal);
@@ -15236,7 +17584,8 @@ function App() {
     const address = addrOverride || acc && acc.address;
     if (!address) return;
     try {
-      const d = await fetchHlData(address, full);
+      const deep = full && !!acc && !(acc.hl || {}).fillsDeep;
+      const d = await fetchHlData(address, full, deep);
       const nowMs = Date.now();
       let escalate = false;
       update(s => {
@@ -15247,7 +17596,11 @@ function App() {
         hl.lastSync = new Date().toISOString();
         hl.error = null;
         if (d.ledger) hl.ledger = mapHlLedger(d.ledger);
-        if (d.fills) hl.fills = mapHlFills(d.fills, hlOrdersById(d.histOrders), address);
+        if (d.fillsDeep) {
+          hl.fills = mergeHlFills(hl.fills, mapHlFills(d.fillsDeep, hlOrdersById(d.histOrders), address));
+          hl.fillsDeep = true;
+        }
+        if (d.fills) hl.fills = mergeHlFills(hl.fills, mapHlFills(d.fills, hlOrdersById(d.histOrders), address));
         if (d.portfolio) {
           const closes = groupHlFills(hl.fills).filter(g => /^Close/.test(g.dir) || g.dir === 'Liquidation');
           applyHlPortfolio(d.portfolio, hl, closes);
@@ -15623,6 +17976,7 @@ function App() {
     ui: ui,
     setUi: setUi,
     state: state,
+    update: update,
     agg: agg,
     today: today,
     price: price,
@@ -15667,15 +18021,41 @@ function App() {
     onDuplicate: () => duplicateSimTab(view),
     onDelete: () => deleteSimTab(view)
   })), view === 'live' || !activeTab ? React.createElement(React.Fragment, null, React.createElement("div", {
-    className: "dash"
-  }, React.createElement(SummaryBar, {
+    className: 'dash' + (ui.kpiMin ? ' kpi-min' : '') + (ui.evoMin ? ' evo-min' : '')
+  }, ui.kpiMin ? React.createElement(MinBar, {
+    label: "Valeur totale live",
+    onOpen: () => setUi({
+      kpiMin: false
+    })
+  }, ui.hideTotal ? React.createElement("span", {
+    className: "masked"
+  }, "\u2022\u2022\u2022\u2022\u2022\u2022") : React.createElement(MoneyValue, {
+    value: agg.equity,
+    size: "sm",
+    colored: "accent"
+  })) : React.createElement("div", {
+    className: "kpi-wrap"
+  }, React.createElement("button", {
+    type: "button",
+    className: "min-btn",
+    "aria-label": "R\xE9duire l\u2019encadr\xE9",
+    title: "R\xE9duire",
+    onClick: () => setUi({
+      kpiMin: true
+    })
+  }, React.createElement(IMin, null)), React.createElement(SummaryBar, {
     agg: agg,
     today: today,
     price: price,
     accounts: state.accounts,
     state: state,
     update: update
-  }), React.createElement(EvoChart, {
+  })), ui.evoMin ? React.createElement(MinBar, {
+    label: "\xC9volution de la valeur totale",
+    onOpen: () => setUi({
+      evoMin: false
+    })
+  }) : React.createElement(EvoChart, {
     priceHistory: state.priceHistory,
     history: history,
     accounts: state.accounts,
@@ -15685,7 +18065,10 @@ function App() {
     setRange: setRange,
     toggleSeries: toggleSeries,
     onBackfill: backfillHistory,
-    backfilling: backfilling
+    backfilling: backfilling,
+    onMin: () => setUi({
+      evoMin: true
+    })
   })), React.createElement("nav", {
     className: "accttabs"
   }, state.accounts.map(a => React.createElement("button", {
@@ -15780,8 +18163,17 @@ function App() {
     state: state,
     update: update,
     onClose: () => setSnotesOpen(false)
+  }), React.createElement(NotifEngine, {
+    state: state,
+    ui: ui,
+    agg: agg,
+    price: price,
+    today: today
+  }), React.createElement(GlobalHosts, {
+    state: state,
+    update: update
   }), isPhone && simpleWanted && React.createElement(MobileTabBar, {
-    tab: simple ? ['home', 'pyr', 'pos', 'wal'].includes(ui.mTab) ? ui.mTab : 'home' : 'full',
+    tab: simple ? ui.mTab === 'pos' || ui.mTab === 'wal' ? 'pf' : ['home', 'pyr', 'pf'].includes(ui.mTab) ? ui.mTab : 'home' : 'full',
     onTab: t => {
       if (t === 'full') setForceFull(true);else {
         setUi({
@@ -15793,7 +18185,7 @@ function App() {
     }
   }));
 }
-ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App, null));
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(LockGate, null, React.createElement(App, null)));
 </script>
 </body>
 </html>
